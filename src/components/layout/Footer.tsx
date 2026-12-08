@@ -5,10 +5,10 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="hairline-top">
-      <div className="shell flex flex-col items-center justify-between gap-4 py-8 text-fluid-caption text-body sm:flex-row">
-        <p className="font-mono">
-          © {year} {profile.fullName}
+    <footer className="border-t border-accent/20 bg-canvas">
+      <div className="shell grid gap-6 py-10 text-fluid-caption text-body md:grid-cols-[1fr_auto_1fr] md:items-center">
+        <p className="font-mono uppercase tracking-widest">
+          © {year} {profile.fullName} <span className="text-accent">//</span> AI systems online
         </p>
         <ul className="flex items-center gap-5 font-mono">
           {socials.map((social) => (
@@ -33,7 +33,7 @@ export function Footer() {
             </li>
           ))}
         </ul>
-        <p className="font-mono text-mute">Built with React · anime.js · Vercel</p>
+        <p className="font-mono text-mute md:text-right">React · TypeScript · Vercel</p>
       </div>
     </footer>
   );

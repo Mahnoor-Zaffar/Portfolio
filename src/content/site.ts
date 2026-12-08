@@ -1,289 +1,259 @@
-/**
- * Single source of truth for all site copy and data.
- * Edit content here — never inside components.
- */
+/** Typed content for the complete portfolio experience. */
 
 export type NavLink = { label: string; href: string };
 export type Stat = { value: string; label: string };
-export type Service = { title: string; description: string; tags: string[] };
+export type Capability = { code: string; title: string; description: string; outcomes: string[]; tags: string[] };
 export type SkillGroup = { id: string; command: string; label: string; items: string[] };
-export type ExperienceEntry = {
+export type CareerChapter = {
+  phase: string;
   period: string;
+  title: string;
   role: string;
+  organization: string;
   context: string;
-  points: string[];
+  narrative: string;
+  evidence: string[];
+  milestone?: string;
 };
-export type Project = {
+export type CaseStudy = {
   name: string;
   domain: string;
   tagline: string;
-  description: string;
+  problem: string;
+  solution: string;
+  results: string[];
+  impact: string;
   tags: string[];
-  image: string;
-  repo?: string;
-  demo?: string;
+  href: string;
+  linkLabel: string;
 };
-
+export type Article = { title: string; date: string; readTime: string; href: string };
 export type SocialLink = { label: string; href: string; handle: string };
 
 export const profile = {
   firstName: "Mahnoor",
   lastName: "Zaffar",
   fullName: "Mahnoor Zaffar",
-  role: "Backend & AI Engineer",
-  handle: "~/mahnoor",
+  role: "Senior AI Engineer & AI Solutions Architect",
+  shortRole: "Senior AI Engineer",
+  handle: "mz://ai-architect",
   email: "1999mahnoor@gmail.com",
-  location: "Remote · Available worldwide",
-  status: "Open to opportunities",
-  /**
-   * Optional résumé download. Drop a PDF in `public/` (e.g. public/resume.pdf)
-   * and set this to its path (e.g. "/resume.pdf"). Empty = button hidden.
-   */
+  location: "Remote · Working worldwide",
+  status: "Available for select AI initiatives",
+  experience: "3+ years",
   resumeUrl: "/resume.pdf",
 } as const;
 
 export const nav: NavLink[] = [
-  { label: "About", href: "#about" },
-  { label: "Experience", href: "#experience" },
-  { label: "Projects", href: "#projects" },
-  { label: "Expertise", href: "#services" },
-  { label: "Skills", href: "#skills" },
+  { label: "Evolution", href: "#evolution" },
+  { label: "Capabilities", href: "#capabilities" },
+  { label: "Systems", href: "#systems" },
+  { label: "Leadership", href: "#leadership" },
+  { label: "Stack", href: "#stack" },
   { label: "Contact", href: "#contact" },
 ];
 
 export const hero = {
-  eyebrow: "Backend & AI Engineer",
-  intro: "I'm",
+  eyebrow: "Senior AI Engineer // AI Solutions Architect",
+  headline: "I architect AI systems that move work forward.",
   tagline:
-    "I build production AI applications and full-stack platforms — RAG systems, LLM-backed features, and backend infrastructure for FinTech and HealthTech.",
-  /** Terminal "whoami" output rendered with a typing animation. */
-  terminal: {
-    command: "whoami",
-    lines: [
-      "name        Mahnoor Zaffar",
-      "role        Backend & AI Engineer",
-      "stack       Python · TypeScript · FastAPI · React · Next.js",
-      "focus       RAG · LLM systems · AI infra · Backend architecture",
-      "domains     FinTech · HealthTech",
-      "status      open to opportunities ✓",
-    ],
-  },
+    "From secure Python foundations to agentic workflows and RAG platforms, I turn ambitious AI ideas into reliable systems that teams can operate, trust, and scale.",
+  primaryAction: "Discuss an AI initiative",
+  secondaryAction: "Trace my evolution",
+  system: [
+    { label: "architecture", value: "production ready" },
+    { label: "specialism", value: "RAG · agents · automation" },
+    { label: "delivery", value: "strategy → shipped system" },
+    { label: "leadership", value: "technical execution" },
+  ],
 } as const;
 
 export const stats: Stat[] = [
-  { value: "1+", label: "Years shipping production software" },
-  { value: "2", label: "Industries — FinTech & HealthTech" },
-  { value: "20+", label: "Technologies in active use" },
-  { value: "6", label: "Projects built end-to-end" },
+  { value: "3+", label: "Years building production systems" },
+  { value: "4", label: "Engineering chapters, one clear trajectory" },
+  { value: "4", label: "Flagship systems examined in depth" },
+  { value: "24/7", label: "Reliability mindset, from design to release" },
 ];
 
-export const about = {
-  heading: "About",
-  lead: "I build products end-to-end — from backend architecture and database design to production AI systems and polished frontend interfaces.",
-  paragraphs: [
-    "I work across the stack in Python, TypeScript, and React, shipping full-stack applications and AI-powered platforms. My focus is backend architecture, API design, and integrating LLMs and RAG pipelines into production systems — building software that's reliable, fast, and solves real problems.",
-    "Every project I ship is built with attention to performance, clean architecture, and maintainability. I care about engineering fundamentals: well-designed data models, versioned APIs, automated testing, and infrastructure that doesn't break at 3 AM.",
-  ],
-} as const;
-
-export const experience = {
-  heading: "Experience & Focus",
+export const career = {
+  heading: "The evolution",
   description:
-    "Building and shipping full-stack applications with a focus on AI systems and production backend architecture.",
-  entries: [
+    "I did not jump into AI through prompts alone. I arrived through backend discipline, complete product delivery, and a growing obsession with systems that can reason and act.",
+  chapters: [
     {
-      period: "2024 — Present",
-      role: "Backend & AI Engineer",
-      context: "FinTech & HealthTech",
-      points: [
-        "Architected and shipped production full-stack applications with FastAPI backends, React frontends, and PostgreSQL — from database schema to deployment.",
-        "Built AI-powered features: RAG pipelines, LLM-backed dashboards, and automation workflows integrated into client applications.",
-        "Owned features end-to-end — API design, data modeling, automated testing, CI/CD, and infrastructure.",
+      phase: "01",
+      period: "Jul 2023 — Dec 2023",
+      title: "Backend foundations",
+      role: "Independent Python Engineer",
+      organization: "Remote client work",
+      context: "The reliability layer",
+      narrative:
+        "I started where durable products start: APIs, authentication, data models, and services that behave predictably under real use.",
+      evidence: [
+        "Built secure Python APIs and authentication services.",
+        "Designed PostgreSQL schemas around real operational workflows.",
+        "Learned to treat validation, observability, and maintainability as product features.",
       ],
     },
     {
-      period: "Foundation",
-      role: "Full-Stack Engineer",
-      context: "Backend → Frontend → AI",
-      points: [
-        "Built server-side applications with Flask, FastAPI, and Django — designing REST APIs, database schemas, and authentication systems from scratch.",
-        "Shipped responsive frontend applications with React, Next.js, and TypeScript — focusing on performance, accessibility, and clean component architecture.",
-        "Expanded into AI engineering: building RAG systems, integrating LLMs, and deploying AI features into production workflows.",
+      phase: "02",
+      period: "2024 — 2025",
+      title: "Full stack delivery",
+      role: "Independent Product Engineer",
+      organization: "Remote client engagements",
+      context: "From service to complete product",
+      narrative:
+        "Backend ownership expanded into the interface and delivery layer. I began shipping the entire journey, connecting Python systems to focused React and TypeScript experiences.",
+      evidence: [
+        "Delivered responsive product interfaces and API integrations.",
+        "Improved performance and conversion focused user journeys.",
+        "Built maintainable solutions that reduced operating overhead.",
       ],
     },
-  ] satisfies ExperienceEntry[],
+    {
+      phase: "03",
+      period: "2025 — Oct 2026",
+      title: "AI systems engineering",
+      role: "AI Automation Engineer",
+      organization: "Independent engineering · VORTEX TECH",
+      context: "Intelligence becomes infrastructure",
+      narrative:
+        "The product layer became intelligent. I moved into retrieval, agents, model evaluation, automation, and human review, while deepening the machine learning fundamentals underneath them.",
+      evidence: [
+        "Built RAG pipelines that made business knowledge searchable and dependable.",
+        "Integrated OpenAI and Anthropic models with validation, monitoring, and cost controls.",
+        "Developed and evaluated predictive models during a focused machine learning apprenticeship.",
+      ],
+      milestone: "VORTEX TECH · Machine Learning Engineer apprenticeship · Sep 2026 — Oct 2026",
+    },
+    {
+      phase: "04",
+      period: "Sep 2026 — Present",
+      title: "AI leadership",
+      role: "Head of Execution · Senior AI Engineer",
+      organization: "NetOps Technology",
+      context: "Architecture meets execution",
+      narrative:
+        "Today I bridge executive intent, engineering reality, and delivery. I lead the systems and operating rhythms that turn complex client goals into secure, scalable releases.",
+      evidence: [
+        "Lead engineering, quality, and product teams across full delivery cycles.",
+        "Architect repeatable workflows that reduce scope drift and protect release quality.",
+        "Translate client requirements into high return technical roadmaps.",
+      ],
+      milestone: "Los Angeles, United States · Remote · Full time",
+    },
+  ] satisfies CareerChapter[],
 } as const;
 
-export const projects: {
-  heading: string;
-  description: string;
-  items: Project[];
-  more: { label: string; href: string };
-} = {
-  heading: "Selected Projects",
+export const capabilities = {
+  heading: "AI systems I architect",
   description:
-    "Projects across AI engineering, full-stack development, and systems programming — each one built and deployed end-to-end.",
+    "The work is not a model call wrapped in a demo. It is the complete system around intelligence: context, tools, controls, evaluation, and reliable delivery.",
+  items: [
+    { code: "SYS.01", title: "RAG & knowledge systems", description: "Grounded AI experiences that transform scattered business data into useful, traceable answers.", outcomes: ["Retrieval architecture", "Vector search", "Evaluation loops"], tags: ["RAG", "LlamaIndex", "LangChain", "Vector DBs"] },
+    { code: "SYS.02", title: "Agents & automation", description: "Tool using workflows that remove repetitive work while keeping people in control of consequential decisions.", outcomes: ["Tool calling", "Persistent workflows", "Human approval gates"], tags: ["AI Agents", "Python", "Orchestration", "Automation"] },
+    { code: "SYS.03", title: "Model integration & control", description: "Production model layers with structured output, failure handling, monitoring, and cost conscious routing.", outcomes: ["Validation", "Observability", "Cost controls"], tags: ["OpenAI", "Anthropic", "Evaluation", "Guardrails"] },
+    { code: "SYS.04", title: "Secure AI platforms", description: "FastAPI and PostgreSQL foundations that make intelligent products safe, maintainable, and ready to grow.", outcomes: ["API architecture", "Data design", "Production delivery"], tags: ["FastAPI", "PostgreSQL", "Docker", "CI/CD"] },
+  ] satisfies Capability[],
+} as const;
+
+export const projects: { heading: string; description: string; items: CaseStudy[]; more: { label: string; href: string } } = {
+  heading: "Selected system case studies",
+  description:
+    "Four systems, examined beyond the feature list: the constraint, the architecture, the evidence, and the operational value created.",
   items: [
     {
       name: "Tayari.ai",
-      domain: "Applied AI",
-      tagline: "AI-powered interview coach for tech candidates",
-      description:
-        "An interactive AI interview platform that conducts real-time voice-based mock interviews. Built with a RAG pipeline that grounds responses in the candidate's resume, streaming multi-round conversations with background LLM evaluation and scoring.",
-      tags: ["Python", "FastAPI", "RAG", "LangChain", "Docker"],
-      image: "/images/projects/tayari-ai.webp",
-      repo: "https://github.com/Mahnoor-Zaffar/Tayari.ai",
+      domain: "Interview intelligence",
+      tagline: "Context-aware technical interview practice, built as a resilient product rather than a scripted chatbot.",
+      problem: "Generic mock interviews ignore the candidate's resume, target role, and learning history. The result is practice without continuity and feedback too vague to guide the next attempt.",
+      solution: "I designed a real-time voice platform that grounds interviews in resume and job-description context, streams coding, system-design, and behavioral rounds over WebSockets, and runs structured evaluation after each session.",
+      results: ["49 backend unit tests", "92 frontend unit tests", "9 end-to-end flows"],
+      impact: "Candidates get a repeatable practice loop: realistic conversation, evidence-based scoring, and progress history that turns each interview into context for the next one.",
+      tags: ["FastAPI", "Next.js", "RAG", "WebSockets", "PostgreSQL"],
+      href: "https://github.com/Mahnoor-Zaffar/Tayari.ai",
+      linkLabel: "Inspect the system",
     },
     {
-      name: "Job Hunt AI",
-      domain: "Applied AI",
-      tagline: "AI job intelligence & application automation",
-      description:
-        "An AI-powered platform that aggregates, analyzes, and automates job discovery for remote and local opportunities. Uses intelligent job scraping, LLM-based job matching, and automated application workflows to surface relevant positions.",
-      tags: ["Python", "AI", "Automation", "Web Scraping"],
-      image: "/images/projects/job-hunt-ai.webp",
-      repo: "https://github.com/Mahnoor-Zaffar/Job_Hunt_ai",
+      name: "CuePilot",
+      domain: "Real-time AI infrastructure",
+      tagline: "A desktop copilot engineered around the failures that appear between retrieval, transport, and the interface.",
+      problem: "Real-time assistants fail outside the happy path: slow clients lose tokens, sockets die mid-answer, retrieval services degrade, and retries can duplicate text or cost.",
+      solution: "I built an Electron and React client over a FastAPI gateway with ordered WebSocket frames, hybrid BM25 and pgvector retrieval, Redis-backed session state, cancellation, backpressure control, and OpenTelemetry traces.",
+      results: ["~1.1 ms p95 gateway overhead", "88% hybrid recall@5", "49.7% fewer frames, lossless"],
+      impact: "The assistant remains inspectable and useful through infrastructure loss, can run without an API key, and makes latency, sources, and degraded states visible instead of hiding them.",
+      tags: ["Electron", "FastAPI", "pgvector", "Redis", "OpenTelemetry"],
+      href: "https://github.com/Mahnoor-Zaffar/CuePilot-Real-Time-Hybrid-Autonomous-Assistant",
+      linkLabel: "Review benchmarks",
     },
     {
-      name: "Nigehbaan Dastak",
-      domain: "HealthTech",
-      tagline: "Production-grade clinic management platform",
-      description:
-        "A full digital clinic system replacing paper records — patient management, appointment scheduling, visit tracking, prescriptions, and real-time queue management. Built with role-based access control, audit trails, API rate limiting, and Docker deployment.",
-      tags: ["FastAPI", "React", "PostgreSQL", "Docker", "TypeScript"],
-      image: "/images/projects/nigehbaan-dastak.webp",
-      repo: "https://github.com/Mahnoor-Zaffar/NeighbanDastak",
+      name: "ContainerOps AI",
+      domain: "Agentic infrastructure",
+      tagline: "AI-assisted container operations with explicit authority boundaries and a verifiable recovery loop.",
+      problem: "Container demos often stop at deployment, while infrastructure agents are given tools without enough distinction between observation, recovery, and destructive change.",
+      solution: "I created a hardened FastAPI and PostgreSQL stack operated through Docker MCP. Permission tiers and an observe → reason → propose → approve → act → verify protocol govern diagnosis, restart, backup, restore, and recovery workflows.",
+      results: ["Health-aware orchestration", "Verified backup and restore", "Security-gated CI pipeline"],
+      impact: "It turns AI operations into an auditable control system: useful for incident response, constrained by least privilege, and backed by recovery procedures when automation is wrong.",
+      tags: ["Docker MCP", "FastAPI", "PostgreSQL", "Trivy", "GitHub Actions"],
+      href: "https://github.com/Mahnoor-Zaffar/ContainerOps-AI",
+      linkLabel: "Trace the controls",
     },
     {
-      name: "FinTrack",
-      domain: "FinTech",
-      tagline: "Personal finance with production security",
-      description:
-        "A full-stack finance tracker with session authentication, transaction management, budget analytics, and transfer integrity checks. Implements login throttling, CSRF protection, CSP headers, and decimal-precise financial calculations for correctness.",
-      tags: ["Flask", "PostgreSQL", "SQLAlchemy", "Docker", "Security"],
-      image: "/images/projects/fintrack.webp",
-      repo: "https://github.com/Mahnoor-Zaffar/Financial_Tracker",
-    },
-    {
-      name: "Falling-Sand Simulator",
-      domain: "Systems",
-      tagline: "High-performance 2D physics engine",
-      description:
-        "A cellular-automata physics sandbox with 9 interacting materials running at 60fps. Uses double-buffered Uint32Array grids, direct pixel-buffer blitting, and alternating scan directions to eliminate directional simulation bias.",
-      tags: ["Vanilla JS", "Canvas API", "Simulation", "Performance"],
-      image: "/images/projects/falling-sand.webp",
-      repo: "https://github.com/Mahnoor-Zaffar/The-2D-Falling-Sand-Physics-Simulator",
-      demo: "https://mahnoor-zaffar.github.io/The-2D-Falling-Sand-Physics-Simulator/",
-    },
-    {
-      name: "Tactical Rogue-Lite Engine",
-      domain: "Systems",
-      tagline: "Game engine with algorithms from scratch",
-      description:
-        "A zero-dependency 2D game engine implementing BSP procedural dungeon generation, 420-ray real-time fog of war, A* pathfinding with diagonal heuristics, and entity state machines with three enemy behaviour tiers.",
-      tags: ["Vanilla JS", "Canvas API", "Algorithms", "Game Engine"],
-      image: "/images/projects/rogue-lite.webp",
-      repo: "https://github.com/Mahnoor-Zaffar/The-Tactical-Rogue-Lite-Engine",
-      demo: "https://mahnoor-zaffar.github.io/The-Tactical-Rogue-Lite-Engine/",
+      name: "LinkedKraft",
+      domain: "Multilingual AI product",
+      tagline: "A LinkedIn writing system designed around native voice, language-specific conventions, and account-safe publishing.",
+      problem: "English-first writing tools translate into other languages but rarely sound native. One-time voice cloning also drifts because it never learns from the posts that actually perform.",
+      solution: "I helped shape a product with a separate voice model per language, RTL-native Arabic, performance-informed retraining, on-device reach checks, scheduling, and publishing through LinkedIn's official API.",
+      results: ["30+ supported languages", "First 100 accounts in 2026", "Official API publishing"],
+      impact: "Multilingual professionals can publish in a voice that fits their language and audience without scraping, engagement bots, or handing an automation tool their LinkedIn password.",
+      tags: ["Voice models", "Multilingual AI", "RTL", "OAuth", "Product architecture"],
+      href: "https://www.linkedkraft.com/",
+      linkLabel: "Visit the product",
     },
   ],
-  more: { label: "View all on GitHub", href: "https://github.com/Mahnoor-Zaffar" },
+  more: { label: "Open the full GitHub archive", href: "https://github.com/Mahnoor-Zaffar" },
 };
 
-export const services = {
-  heading: "What I Build",
-  description:
-    "Production systems I deliver — end-to-end, from architecture to deployment.",
+export const writing = {
+  heading: "Field notes",
+  description: "Short engineering notes on the failure modes between a working demo and a system people can trust.",
+  publication: "Crazy Engineers",
+  href: "https://mahnoorzaffar.hashnode.dev/",
   items: [
-    {
-      title: "AI-Powered Applications",
-      description:
-        "Production AI systems with RAG pipelines, LLM integration, and intelligent automation. Built on FastAPI with vector databases, streaming responses, and evaluation frameworks.",
-      tags: ["RAG", "LLM Systems", "FastAPI", "Vector DBs"],
-    },
-    {
-      title: "Full-Stack Platforms",
-      description:
-        "End-to-end web applications with React frontends, Python backends, and PostgreSQL — built with clean architecture, automated testing, and production deployment pipelines.",
-      tags: ["React", "TypeScript", "PostgreSQL", "Docker"],
-    },
-    {
-      title: "Backend Infrastructure",
-      description:
-        "API design, database architecture, authentication systems, background jobs, CI/CD pipelines, and cloud deployment — infrastructure that ships reliably at scale.",
-      tags: ["FastAPI", "Docker", "CI/CD", "AWS"],
-    },
-  ] satisfies Service[],
+    { title: "Scaling Databases: Index First, Replicate Later, Shard Last", date: "Dec 4, 2026", readTime: "7 min", href: "https://mahnoorzaffar.hashnode.dev/scaling-databases-index-first-replicate-later-shard-last" },
+    { title: "Why `200 OK` and `Running`: 4 Silent Failures Before Production", date: "Dec 3, 2026", readTime: "6 min", href: "https://mahnoorzaffar.hashnode.dev/why-200-ok-and-running-4-silent-failures-before-production" },
+    { title: "Your Python API Works Locally. Will It Survive Production?", date: "Dec 1, 2026", readTime: "6 min", href: "https://mahnoorzaffar.hashnode.dev/your-python-api-works-locally-will-it-survive-production" },
+  ] satisfies Article[],
+} as const;
+
+export const leadership = {
+  heading: "Execution is part of the architecture",
+  description: "Senior engineering is not only choosing the right system. It is creating the clarity, controls, and delivery rhythm that let a team ship it well.",
+  principles: [
+    { number: "01", title: "Translate the signal", text: "Turn executive and client goals into technical decisions, milestones, and explicit tradeoffs." },
+    { number: "02", title: "Design the delivery system", text: "Create repeatable engineering and quality workflows that resist scope drift and late surprises." },
+    { number: "03", title: "Protect production", text: "Build validation, review, monitoring, and release discipline into the plan rather than adding them at the end." },
+    { number: "04", title: "Keep humans in control", text: "Use automation to increase leverage while preserving clear approval points for high impact actions." },
+  ],
+  quote: "The strongest AI system is the one a real team can understand, operate, and improve.",
 } as const;
 
 export const skills = {
-  heading: "Skills",
-  description: "Run a category to list the tools I reach for.",
+  heading: "Technical stack",
+  description: "A senior AI practice built on strong backend, data, and delivery foundations.",
   groups: [
-    {
-      id: "languages",
-      command: "ls ~/languages",
-      label: "Languages",
-      items: ["Python", "JavaScript", "TypeScript", "SQL"],
-    },
-    {
-      id: "backend",
-      command: "ls ~/backend",
-      label: "Backend",
-      items: [
-        "FastAPI",
-        "Django",
-        "Flask",
-        "Node.js",
-        "Express",
-        "REST APIs",
-        "GraphQL",
-        "WebSockets",
-        "Celery",
-      ],
-    },
-    {
-      id: "ai",
-      command: "ls ~/ai",
-      label: "AI Engineering",
-      items: ["RAG", "LangChain", "LLM Systems", "Prompt Engineering", "Vector DBs", "OpenAI API"],
-    },
-    {
-      id: "frontend",
-      command: "ls ~/frontend",
-      label: "Frontend",
-      items: ["React", "Next.js", "Tailwind CSS", "anime.js", "HTML5", "CSS3"],
-    },
-    {
-      id: "databases",
-      command: "ls ~/databases",
-      label: "Databases",
-      items: ["PostgreSQL", "MySQL", "MongoDB", "Redis", "SQLite", "SQLAlchemy", "Prisma"],
-    },
-    {
-      id: "infra",
-      command: "ls ~/infra",
-      label: "Infrastructure",
-      items: [
-        "Docker",
-        "Kubernetes",
-        "GitHub Actions",
-        "CI/CD",
-        "MLOps",
-        "AWS",
-        "Nginx",
-        "Linux",
-        "Git",
-        "Vercel",
-      ],
-    },
+    { id: "ai", command: "inspect --layer intelligence", label: "AI Architecture", items: ["RAG", "AI Agents", "LangChain", "LlamaIndex", "Vector Databases", "OpenAI API", "Anthropic API", "Model Evaluation", "Prompt Engineering", "Human Review"] },
+    { id: "backend", command: "inspect --layer services", label: "Backend Systems", items: ["Python", "FastAPI", "Django", "Flask", "REST APIs", "GraphQL", "WebSockets", "Celery", "Authentication"] },
+    { id: "data", command: "inspect --layer data", label: "Data & ML", items: ["PostgreSQL", "SQL", "Redis", "MongoDB", "Machine Learning", "Predictive Modeling", "Data Science", "SQLAlchemy"] },
+    { id: "delivery", command: "inspect --layer delivery", label: "Infrastructure", items: ["Docker", "AWS", "GitHub Actions", "CI/CD", "Linux", "Nginx", "MLOps", "Vercel"] },
+    { id: "product", command: "inspect --layer interface", label: "Product Delivery", items: ["TypeScript", "React", "Next.js", "Tailwind CSS", "Shopify", "Accessibility", "Performance"] },
   ] satisfies SkillGroup[],
 } as const;
 
 export const contact = {
-  heading: "Let's build something",
-  message: "Looking for an engineer who ships? Let's talk.",
-  closing: "Thanks for visiting — let's stay connected.",
+  heading: "Bring me the hard AI problem",
+  message: "If you are building an AI product, modernizing a workflow, or turning scattered knowledge into an operating system, let us map the architecture.",
+  closing: "Transmission channel monitored. Thoughtful messages get thoughtful replies.",
 } as const;
 
 export const socials: SocialLink[] = [

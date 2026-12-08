@@ -4,10 +4,11 @@ import { SectionHeading } from "@/components/ui/Section";
 
 describe("SectionHeading", () => {
   it("renders the index marker, title and description", () => {
-    render(<SectionHeading index="// 01 — about" title="About" description="Hello there." />);
+    render(<SectionHeading index="01" eyebrow="Career narrative" title="Evolution" description="Hello there." />);
 
-    expect(screen.getByRole("heading", { name: "About" })).toBeInTheDocument();
-    expect(screen.getByText("// 01 — about")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Evolution" })).toBeInTheDocument();
+    expect(screen.getByText("01")).toBeInTheDocument();
+    expect(screen.getByText("Career narrative")).toBeInTheDocument();
     expect(screen.getByText("Hello there.")).toBeInTheDocument();
   });
 });

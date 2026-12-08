@@ -59,15 +59,15 @@ export function ContactForm() {
   };
 
   const fieldClass =
-    "w-full rounded-md border border-white/15 bg-white/5 px-4 py-2.5 text-fluid-sm text-on-dark placeholder:text-on-dark-mute focus:border-white/40 focus:outline-none disabled:opacity-60";
+    "w-full min-h-12 border border-hairline-strong bg-canvas px-4 py-3 text-fluid-sm text-ink placeholder:text-mute focus:border-accent focus:outline-none disabled:opacity-60";
 
   const busy = status === "sending" || status === "sent";
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="mt-6 flex w-full flex-col gap-3 text-left">
+    <form onSubmit={handleSubmit} noValidate className="mt-6 flex w-full flex-col gap-4 text-left">
       <div className="grid gap-3 sm:grid-cols-2">
         <label className="flex flex-col gap-1.5">
-          <span className="font-mono text-fluid-caption text-on-dark-mute">name</span>
+          <span className="font-mono text-fluid-caption uppercase tracking-widest text-mute">name</span>
           <input
             type="text"
             value={name}
@@ -76,10 +76,11 @@ export function ContactForm() {
             className={fieldClass}
             autoComplete="name"
             disabled={busy}
+            aria-invalid={status === "error" && !name.trim()}
           />
         </label>
         <label className="flex flex-col gap-1.5">
-          <span className="font-mono text-fluid-caption text-on-dark-mute">email</span>
+          <span className="font-mono text-fluid-caption uppercase tracking-widest text-mute">email</span>
           <input
             type="email"
             value={email}
@@ -88,11 +89,12 @@ export function ContactForm() {
             className={fieldClass}
             autoComplete="email"
             disabled={busy}
+            aria-invalid={status === "error" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)}
           />
         </label>
       </div>
       <label className="flex flex-col gap-1.5">
-        <span className="font-mono text-fluid-caption text-on-dark-mute">message</span>
+        <span className="font-mono text-fluid-caption uppercase tracking-widest text-mute">message</span>
         <textarea
           value={message}
           onChange={(e) => setMessage(e.target.value)}
@@ -100,6 +102,7 @@ export function ContactForm() {
           rows={4}
           className={`${fieldClass} resize-y`}
           disabled={busy}
+          aria-invalid={status === "error" && !message.trim()}
         />
       </label>
 
@@ -107,7 +110,7 @@ export function ContactForm() {
         <button
           type="submit"
           disabled={busy}
-          className="inline-flex items-center gap-2 rounded-pill bg-canvas px-6 py-2.5 font-mono text-fluid-sm font-medium text-ink transition-transform duration-200 hover:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-70"
+          className="pill-primary min-h-12 px-6 disabled:cursor-not-allowed disabled:opacity-70"
         >
           <span className="text-term-green">$</span> {status === "sending" ? "sending..." : status === "sent" ? "sent ✓" : "send message"}
         </button>
@@ -117,7 +120,7 @@ export function ContactForm() {
           </span>
         )}
         {status === "sent" && (
-          <span className="text-fluid-caption text-term-green" role="status">
+          <span className="text-fluid-caption text-signal" role="status">
             Message sent! I'll get back to you soon.
           </span>
         )}

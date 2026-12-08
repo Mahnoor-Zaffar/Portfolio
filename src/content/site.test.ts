@@ -1,36 +1,46 @@
 import { describe, it, expect } from "vitest";
-import { profile, nav, projects, skills, socials, about } from "@/content/site";
+import { profile, nav, projects, skills, socials, career, capabilities, leadership, writing } from "@/content/site";
 
 describe("site content", () => {
   it("has core profile fields", () => {
     expect(profile.fullName).toBeTruthy();
     expect(profile.role).toBeTruthy();
     expect(profile.email).toMatch(/@/);
+    expect(profile.role).toBe("Senior AI Engineer & AI Solutions Architect");
+    expect(profile.experience).toBe("3+ years");
   });
 
   it("exposes a résumé download path", () => {
     expect(profile.resumeUrl).toBe("/resume.pdf");
   });
 
-  it("nav links all point to in-page anchors and include Projects", () => {
+  it("nav links all point to the new in-page journey", () => {
     expect(nav.length).toBeGreaterThan(0);
-    expect(nav.some((l) => l.href === "#projects")).toBe(true);
+    expect(nav.some((l) => l.href === "#systems")).toBe(true);
+    expect(nav.some((l) => l.href === "#leadership")).toBe(true);
     for (const link of nav) {
       expect(link.label).toBeTruthy();
       expect(link.href.startsWith("#")).toBe(true);
     }
   });
 
-  it("every project has a name, description, tags and thumbnail", () => {
-    expect(projects.items.length).toBeGreaterThan(0);
+  it("keeps four evidence-based system case studies", () => {
+    expect(projects.items.map((project) => project.name)).toEqual(["Tayari.ai", "CuePilot", "ContainerOps AI", "LinkedKraft"]);
     for (const p of projects.items) {
       expect(p.name).toBeTruthy();
-      expect(p.description.length).toBeGreaterThan(10);
+      expect(p.problem.length).toBeGreaterThan(20);
+      expect(p.solution.length).toBeGreaterThan(20);
+      expect(p.results.length).toBe(3);
+      expect(p.impact.length).toBeGreaterThan(20);
       expect(p.tags.length).toBeGreaterThan(0);
-      expect(p.image).toMatch(/^\/images\/projects\/.+\.webp$/);
-      if (p.demo) expect(p.demo).toMatch(/^https?:\/\//);
-      if (p.repo) expect(p.repo).toMatch(/^https?:\/\//);
+      expect(p.href).toMatch(/^https?:\/\//);
     }
+  });
+
+  it("links to the understated engineering notes archive", () => {
+    expect(writing.href).toBe("https://mahnoorzaffar.hashnode.dev/");
+    expect(writing.items.length).toBeGreaterThan(0);
+    for (const article of writing.items) expect(article.href).toMatch(/^https:\/\/mahnoorzaffar\.hashnode\.dev\//);
   });
 
   it("skill groups are non-empty", () => {
@@ -46,8 +56,16 @@ describe("site content", () => {
     }
   });
 
-  it("about copy avoids UI library buzzwords", () => {
-    const allAbout = [about.lead, ...about.paragraphs].join(" ");
-    expect(allAbout.toLowerCase()).not.toContain("gsap");
+  it("tells the four chapter career evolution without NDA client names", () => {
+    expect(career.chapters.map((chapter) => chapter.title)).toEqual([
+      "Backend foundations",
+      "Full stack delivery",
+      "AI systems engineering",
+      "AI leadership",
+    ]);
+    const copy = JSON.stringify({ career, capabilities, leadership });
+    for (const privateClient of ["Elvoro", "DataAnnotation", "Storetasker", "Humble Echo"]) {
+      expect(copy).not.toContain(privateClient);
+    }
   });
 });

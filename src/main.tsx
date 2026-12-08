@@ -3,9 +3,13 @@ import { createRoot } from "react-dom/client";
 import App from "@/App";
 import { initPostHog, trackEvent } from "@/lib/posthog";
 
-// Self-hosted variable fonts (weight axis only) — no third-party CDN.
-import "@fontsource-variable/nunito/wght.css";
-import "@fontsource-variable/inter/wght.css";
+// Self hosted fonts, no third party CDN.
+import "@fontsource/oxanium/400.css";
+import "@fontsource/oxanium/600.css";
+import "@fontsource/oxanium/700.css";
+import "@fontsource/ibm-plex-sans/400.css";
+import "@fontsource/ibm-plex-sans/500.css";
+import "@fontsource/ibm-plex-sans/600.css";
 import "@fontsource-variable/jetbrains-mono/wght.css";
 import "@/styles/index.css";
 

@@ -2,10 +2,11 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { BackToTop } from "@/components/BackToTop";
 import { Hero } from "@/features/hero/Hero";
-import { About } from "@/features/about/About";
 import { Experience } from "@/features/experience/Experience";
 import { Projects } from "@/features/projects/Projects";
 import { Services } from "@/features/services/Services";
+import { Leadership } from "@/features/leadership/Leadership";
+import { Writing } from "@/features/writing/Writing";
 import { Skills } from "@/features/skills/Skills";
 import { Contact } from "@/features/contact/Contact";
 
@@ -22,10 +23,11 @@ export default function App() {
       <Header />
       <main>
         <Hero />
-        <About />
         <Experience />
-        <Projects />
         <Services />
+        <Projects />
+        <Writing />
+        <Leadership />
         <Skills />
         <Contact />
       </main>

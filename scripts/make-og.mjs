@@ -12,38 +12,42 @@ import { dirname, join } from "node:path";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const out = join(root, "public/og.png");
 
-const ACCENT = "#ee6f2d";
-const BG = "#0a0a0a";
-const INK = "#fafafa";
-const MUTE = "#8a8a8a";
-const LINE = "#262626";
+const ACCENT = "#ffd54a";
+const SIGNAL = "#61f5e9";
+const BG = "#07090c";
+const SURFACE = "#10161d";
+const INK = "#f4f7f8";
+const MUTE = "#89969e";
+const LINE = "#26323a";
 
 const svg = `
 <svg width="1200" height="630" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg">
   <rect width="1200" height="630" fill="${BG}"/>
-  <rect x="20" y="20" width="1160" height="590" rx="24" fill="none" stroke="${LINE}" stroke-width="2"/>
+  <defs><pattern id="grid" width="64" height="64" patternUnits="userSpaceOnUse"><path d="M64 0H0V64" fill="none" stroke="${SIGNAL}" stroke-opacity="0.05"/></pattern></defs>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <path d="M28 28H1130L1172 70V602H70L28 560Z" fill="none" stroke="${LINE}" stroke-width="2"/>
 
   <!-- MNR brand mark -->
-  <rect x="80" y="80" width="120" height="120" rx="24" fill="${ACCENT}"/>
-  <text x="140" y="160" font-family="Helvetica, Arial, sans-serif" font-size="52" font-weight="800"
-        fill="${BG}" text-anchor="middle" letter-spacing="-1">MNR</text>
+  <path d="M80 72H184L208 96V192H80Z" fill="${SURFACE}" stroke="${ACCENT}" stroke-width="2"/>
+  <text x="144" y="150" font-family="ui-monospace, Menlo, monospace" font-size="38" font-weight="700"
+        fill="${ACCENT}" text-anchor="middle">MZ</text>
 
   <text x="232" y="150" font-family="ui-monospace, Menlo, monospace" font-size="26" fill="${MUTE}">
-    ~/mahnoor — portfolio
+    mz://ai-architect  ·  SYSTEM ONLINE
   </text>
 
   <!-- Name -->
-  <text x="80" y="350" font-family="Helvetica, Arial, sans-serif" font-size="104" font-weight="800"
+  <text x="80" y="350" font-family="Arial Narrow, Helvetica, sans-serif" font-size="104" font-weight="800"
         fill="${INK}" letter-spacing="-3">Mahnoor Zaffar<tspan fill="${ACCENT}">.</tspan></text>
 
   <!-- Role -->
-  <text x="84" y="420" font-family="Helvetica, Arial, sans-serif" font-size="40" font-weight="500" fill="${MUTE}">
-    Full-Stack Web Developer &amp; AI Engineer
+  <text x="84" y="420" font-family="Arial Narrow, Helvetica, sans-serif" font-size="38" font-weight="600" fill="${INK}">
+    Senior AI Engineer &amp; AI Solutions Architect
   </text>
 
   <!-- Domain tags -->
   <text x="84" y="512" font-family="ui-monospace, Menlo, monospace" font-size="30" fill="${ACCENT}">
-    FinTech<tspan fill="${MUTE}">  ·  </tspan>HealthTech<tspan fill="${MUTE}">  ·  </tspan>Applied AI
+    RAG<tspan fill="${MUTE}">  ·  </tspan>AI AGENTS<tspan fill="${MUTE}">  ·  </tspan>AUTOMATION<tspan fill="${MUTE}">  ·  </tspan>AI ARCHITECTURE
   </text>
 
   <!-- URL -->

@@ -2,158 +2,93 @@
 @tailwind components;
 @tailwind utilities;
 
-/*
- * Ollama-inspired semantic palette (see DESIGN.md).
- * Light = paper-white canvas + ink; dark = inverted. The pill CTA system
- * flips automatically: --primary/--on-primary swap so a black pill on light
- * becomes a white pill on dark.
- */
 @layer base {
   :root {
-    --canvas: #ffffff;
-    --surface-soft: #fafafa;
-    --surface-card: #ffffff;
-    --surface-dark: #171717;
-
-    --ink: #000000;
-    --ink-deep: #090909;
-    --charcoal: #525252;
-    --body: #737373;
-    --mute: #6f6f6f; /* WCAG AA (4.5:1) on canvas + surface-soft */
-
-    --hairline: #e5e5e5;
-    --hairline-strong: #d4d4d4;
-
-    --primary: #000000;
-    --on-primary: #ffffff;
-
-    color-scheme: light;
-  }
-
-  .dark {
-    --canvas: #0a0a0a;
-    --surface-soft: #141414;
-    --surface-card: #161616;
-    --surface-dark: #161616;
-
-    --ink: #fafafa;
+    --canvas: #07090c;
+    --surface-soft: #0c1117;
+    --surface-card: #10161d;
+    --surface-dark: #050608;
+    --ink: #f4f7f8;
     --ink-deep: #ffffff;
-    --charcoal: #d4d4d4;
-    --body: #a3a3a3;
-    --mute: #8a8a8a; /* WCAG AA (4.5:1) on dark canvas + cards */
-
-    --hairline: #262626;
-    --hairline-strong: #333333;
-
-    --primary: #fafafa;
-    --on-primary: #0a0a0a;
-
+    --charcoal: #bac3c8;
+    --body: #aeb8be;
+    --mute: #89969e;
+    --hairline: #26323a;
+    --hairline-strong: #53636c;
+    --primary: #ffd54a;
+    --on-primary: #111000;
+    --accent: #ffd54a;
+    --on-accent: #111000;
+    --signal: #61f5e9;
+    --shadow-accent: 0 0 2rem rgba(255, 213, 74, 0.12);
+    --motion-fast: 120ms;
+    --motion-base: 220ms;
+    --motion-slow: 480ms;
     color-scheme: dark;
   }
 
-  * {
-    border-color: var(--hairline);
-  }
-
-  html {
-    scroll-behavior: smooth;
-    -webkit-text-size-adjust: 100%;
-  }
-
+  * { border-color: var(--hairline); }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; background: var(--canvas); }
   body {
-    @apply bg-canvas font-sans text-fluid-base text-body antialiased;
-    margin: 0;
-    overflow-x: hidden;
-    transition:
-      background-color 0.3s ease,
-      color 0.3s ease;
+    @apply m-0 overflow-x-hidden bg-canvas font-sans text-fluid-base text-body antialiased;
+    min-width: 320px;
+    background-image:
+      linear-gradient(rgba(97, 245, 233, 0.018) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(97, 245, 233, 0.018) 1px, transparent 1px);
+    background-size: 4rem 4rem;
   }
-
-  h1,
-  h2,
-  h3,
-  h4 {
-    @apply font-display text-ink;
-    text-wrap: balance;
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    pointer-events: none;
+    opacity: 0.18;
+    background: repeating-linear-gradient(0deg, transparent 0 3px, rgba(255,255,255,0.018) 3px 4px);
   }
-
-  p {
-    text-wrap: pretty;
-  }
-
-  ::selection {
-    background: var(--ink);
-    color: var(--canvas);
-  }
-
-  :focus-visible {
-    outline: 2px solid rgba(59, 130, 246, 0.6);
-    outline-offset: 3px;
-    border-radius: 6px;
-  }
-
-  img,
-  video {
-    max-width: 100%;
-    height: auto;
-    display: block;
-  }
+  h1, h2, h3, h4 { @apply font-display text-ink; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  ::selection { background: var(--accent); color: var(--on-accent); }
+  :focus-visible { outline: 3px solid var(--signal); outline-offset: 4px; }
+  img, video { display: block; max-width: 100%; height: auto; }
+  a, button { -webkit-tap-highlight-color: transparent; }
 }
 
 @layer components {
-  .shell {
-    @apply mx-auto w-full max-w-shell px-5 sm:px-8;
-  }
-
-  /* The universal pill CTA. Inverts automatically with the theme. */
-  .pill {
-    @apply inline-flex h-9 items-center justify-center gap-2 rounded-pill px-5 text-fluid-sm font-medium transition-transform duration-200 ease-snappy;
-  }
-  .pill-primary {
-    @apply pill bg-primary text-on-primary hover:scale-[0.97];
-  }
-  .pill-ghost {
-    @apply pill border border-hairline-strong bg-canvas text-ink hover:bg-surface-soft;
-  }
-
-  /* Flat card: hairline border, no shadow — depth via color, not elevation. */
-  .card {
-    @apply rounded-lg border border-hairline bg-surface-card transition-colors duration-300;
-  }
-
-  .chip {
-    @apply inline-flex items-center gap-2 rounded-pill border border-hairline bg-surface-soft px-3 py-1.5 font-mono text-fluid-caption text-charcoal;
-  }
-
-  .eyebrow {
-    @apply font-mono text-fluid-caption uppercase tracking-[0.18em] text-mute;
-  }
-
-  .hairline-top {
-    @apply border-t border-hairline;
-  }
+  .shell { @apply mx-auto w-full max-w-shell px-5 sm:px-8; }
+  .pill { @apply inline-flex min-h-11 items-center justify-center gap-2 border px-5 font-mono text-fluid-caption font-semibold uppercase tracking-wider transition duration-200; clip-path: polygon(0 0, calc(100% - 0.65rem) 0, 100% 0.65rem, 100% 100%, 0 100%); }
+  .pill-primary { @apply pill border-accent bg-accent text-on-accent hover:bg-transparent hover:text-accent; box-shadow: var(--shadow-accent); }
+  .pill-ghost { @apply pill border-hairline-strong bg-surface-card text-ink hover:border-signal hover:text-signal; }
+  .chip { @apply inline-flex items-center border border-hairline bg-canvas px-3 py-1.5 font-mono text-fluid-caption text-charcoal; }
+  .eyebrow { @apply font-mono text-fluid-caption uppercase tracking-[0.18em] text-mute; }
+  .nav-link { @apply flex min-h-11 items-center border-b border-transparent font-mono text-fluid-caption uppercase tracking-wider text-body transition-colors hover:border-accent hover:text-accent; }
+  .signal-label { @apply inline-flex min-h-9 items-center gap-2 border px-3 font-mono text-fluid-caption uppercase tracking-wider text-signal; border-color: color-mix(in srgb, var(--signal) 40%, transparent); background: color-mix(in srgb, var(--signal) 5%, transparent); }
+  .status-dot { @apply inline-block h-2 w-2 shrink-0 bg-signal; box-shadow: 0 0 0.75rem rgba(97, 245, 233, 0.8); }
+  .system-panel { @apply border border-hairline bg-surface-card; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.015), 0 1.5rem 5rem rgba(0,0,0,0.28); clip-path: polygon(0 0, calc(100% - 1.4rem) 0, 100% 1.4rem, 100% 100%, 1.4rem 100%, 0 calc(100% - 1.4rem)); }
+  .cyber-card { @apply relative border border-hairline bg-surface-card transition duration-300; clip-path: polygon(0 0, calc(100% - 1rem) 0, 100% 1rem, 100% 100%, 0 100%); }
+  .cyber-card::before { content: ""; @apply absolute left-0 top-0 h-px w-16 bg-accent; }
+  .cyber-card:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--hairline)); transform: translateY(-2px); }
+  .case-study { position: relative; clip-path: polygon(0 0, calc(100% - 1rem) 0, 100% 1rem, 100% 100%, 0 100%); transition: border-color var(--motion-base), transform var(--motion-base); }
+  .case-study::before { content: ""; position: absolute; z-index: 1; left: 0; top: 0; width: 5rem; height: 1px; background: var(--signal); }
+  .case-study:hover { border-color: color-mix(in srgb, var(--signal) 35%, var(--hairline)); transform: translateY(-2px); }
+  .case-label { @apply font-mono text-fluid-caption uppercase tracking-[0.16em] text-accent; }
+  .hero-grid, .section-grid { position: relative; }
+  .hero-grid::after, .section-grid::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(90deg, transparent 49.95%, rgba(255,213,74,0.025) 50%, transparent 50.05%); }
+  .text-outline { color: transparent; -webkit-text-stroke: 1px var(--ink); text-shadow: 0 0 2.5rem rgba(97,245,233,0.08); }
+  .hero-orb { position: absolute; width: 28rem; height: 28rem; border-radius: 999px; filter: blur(7rem); pointer-events: none; opacity: 0.13; }
+  .hero-orb-amber { top: -12rem; right: 8%; background: var(--accent); }
+  .hero-orb-cyan { bottom: -18rem; left: 5%; background: var(--signal); }
+  .hairline-top { @apply border-t border-hairline; }
 }
 
-/* Reveal: content is visible by default; the .reveal-init state is applied
-   only via JS when motion is allowed, so nothing is ever hidden without JS. */
-.reveal-init {
-  opacity: 0;
-  transform: translateY(18px);
+@media (max-width: 639px) {
+  .text-outline { -webkit-text-stroke-width: 0.75px; }
+  body::before { opacity: 0.1; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
-  }
-  .reveal-init {
-    opacity: 1 !important;
-    transform: none !important;
-  }
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+  .cyber-card:hover { transform: none; }
+  .case-study:hover { transform: none; }
 }

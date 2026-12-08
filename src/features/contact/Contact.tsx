@@ -5,62 +5,31 @@ import { trackEvent } from "@/lib/posthog";
 import { useTrackInView } from "@/hooks/useTrackInView";
 
 export function Contact() {
-  const sectionRef = useTrackInView(() =>
-    trackEvent("section_view", { section: "contact" }),
-  );
-
+  const sectionRef = useTrackInView(() => trackEvent("section_view", { section: "contact" }));
   return (
-    <section ref={sectionRef} id="contact" className="scroll-mt-20 py-section">
+    <section ref={sectionRef} id="contact" className="section-grid scroll-mt-20 py-section">
       <div className="shell">
-        <Reveal className="rounded-xl bg-surface-dark px-6 py-14 text-center sm:px-12 sm:py-20">
-          <span className="font-mono text-fluid-caption uppercase tracking-[0.18em] text-on-dark-mute">
-            // 06 — contact
-          </span>
-          <h2 className="mt-4 font-display text-fluid-2xl font-bold text-on-dark">
-            {contact.heading}
-            <span className="text-term-green">.</span>
-          </h2>
-          <p className="mx-auto mt-4 max-w-reading text-fluid-lg text-on-dark-mute">
-            {contact.message}
-          </p>
-
-          <div className="mx-auto mt-10 max-w-xl">
-            <a
-              href={`mailto:${profile.email}`}
-              onClick={() => trackEvent("contact_click", { source: "email" })}
-              className="inline-flex items-center gap-2 rounded-pill bg-canvas px-7 py-3.5 font-mono text-fluid-sm font-medium text-ink transition-transform duration-200 hover:scale-[0.97]"
-            >
-              <span className="text-term-green">$</span> {profile.email}
-            </a>
-
-            <ul className="mt-6 flex flex-wrap items-center justify-center gap-3">
-              {socials.map((social) => (
-                <li key={social.label}>
-                  <a
-                    href={social.href}
-                    target={social.href.startsWith("http") ? "_blank" : undefined}
-                    rel={social.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                    onClick={() => {
-                      if (social.label === "GitHub") {
-                        trackEvent("github_click", { location: "contact", url: social.href });
-                      } else if (social.label === "LinkedIn") {
-                        trackEvent("linkedin_click", { location: "contact", url: social.href });
-                      } else {
-                        trackEvent("contact_click", { source: "email" });
-                      }
-                    }}
-                    className="inline-block rounded-pill border border-white/15 px-5 py-2.5 text-fluid-sm font-medium text-on-dark-mute transition-colors hover:border-white/60 hover:text-on-dark"
-                  >
-                    {social.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-
-            <ContactForm />
+        <Reveal className="system-panel overflow-hidden">
+          <div className="grid lg:grid-cols-[0.85fr_1.15fr]">
+            <div className="border-b border-hairline p-7 sm:p-10 lg:border-b-0 lg:border-r">
+              <p className="eyebrow text-accent">07 // Secure transmission</p>
+              <h2 className="mt-5 font-display text-fluid-2xl font-bold uppercase leading-none">{contact.heading}<span className="text-accent">.</span></h2>
+              <p className="mt-6 max-w-reading text-fluid-lg leading-relaxed text-body">{contact.message}</p>
+              <dl className="mt-9 space-y-4 border-t border-hairline pt-6 font-mono text-fluid-caption">
+                <div className="flex justify-between gap-4"><dt className="uppercase tracking-widest text-mute">Channel</dt><dd className="text-signal">Encrypted by HTTPS</dd></div>
+                <div className="flex justify-between gap-4"><dt className="uppercase tracking-widest text-mute">Status</dt><dd className="text-signal">Accepting briefs</dd></div>
+                <div className="flex justify-between gap-4"><dt className="uppercase tracking-widest text-mute">Location</dt><dd className="text-ink">{profile.location}</dd></div>
+              </dl>
+              <ul className="mt-8 flex flex-wrap gap-3">
+                {socials.map((social) => <li key={social.label}><a href={social.href} target={social.href.startsWith("http") ? "_blank" : undefined} rel={social.href.startsWith("http") ? "noopener noreferrer" : undefined} onClick={() => { if (social.label === "GitHub") trackEvent("github_click", { location: "contact", url: social.href }); else if (social.label === "LinkedIn") trackEvent("linkedin_click", { location: "contact", url: social.href }); else trackEvent("contact_click", { source: "email" }); }} className="pill-ghost">{social.label} ↗</a></li>)}
+              </ul>
+            </div>
+            <div className="bg-surface-card p-7 sm:p-10">
+              <div className="flex items-center justify-between border-b border-hairline pb-4"><p className="font-mono text-fluid-caption uppercase tracking-widest text-ink">New architecture brief</p><span className="status-dot" /></div>
+              <ContactForm />
+              <p className="mt-7 font-mono text-fluid-caption leading-relaxed text-mute">{contact.closing}</p>
+            </div>
           </div>
-
-          <p className="mt-10 font-mono text-fluid-caption text-on-dark-mute">{contact.closing}</p>
         </Reveal>
       </div>
     </section>

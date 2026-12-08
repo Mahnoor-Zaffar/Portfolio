@@ -20,17 +20,20 @@ export const Section = forwardRef<HTMLElement, SectionProps>(function Section(
 
 type SectionHeadingProps = {
   index: string;
+  eyebrow?: string;
   title: string;
   description?: string;
 };
 
-/** Documentation-style section heading: monospace index marker + title. */
-export function SectionHeading({ index, title, description }: SectionHeadingProps) {
+export function SectionHeading({ index, eyebrow = "System module", title, description }: SectionHeadingProps) {
   return (
-    <div className="max-w-reading">
-      <span className="eyebrow">{index}</span>
-      <h2 className="mt-3 text-fluid-2xl font-bold">{title}</h2>
-      {description && <p className="mt-3 text-fluid-lg text-body">{description}</p>}
+    <div className="grid gap-5 md:grid-cols-[5rem_1fr] md:items-start">
+      <span className="font-display text-fluid-xl font-bold text-accent/60">{index}</span>
+      <div className="max-w-reading">
+        <span className="eyebrow">{eyebrow}</span>
+        <h2 className="mt-3 text-fluid-2xl font-bold uppercase leading-none tracking-tight">{title}</h2>
+        {description && <p className="mt-5 text-fluid-lg leading-relaxed text-body">{description}</p>}
+      </div>
     </div>
   );
 }

@@ -31,7 +31,6 @@ export type PostHogEventName =
   | "resume_download"
   | "linkedin_click"
   | "skill_category_click"
-  | "theme_toggle"
   | "back_to_top";
 
 export type PostHogEventProps = {
@@ -45,7 +44,6 @@ export type PostHogEventProps = {
   resume_download: { url?: string };
   linkedin_click: { location: string; url?: string };
   skill_category_click: { category: string };
-  theme_toggle: { theme: string };
   back_to_top: { from_section?: string };
 };
 

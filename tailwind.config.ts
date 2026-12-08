@@ -31,6 +31,9 @@ export default {
         "hairline-strong": "var(--hairline-strong)",
         primary: "var(--primary)",
         "on-primary": "var(--on-primary)",
+        accent: "var(--accent)",
+        "on-accent": "var(--on-accent)",
+        signal: "var(--signal)",
         "on-dark": "#ffffff",
         "on-dark-mute": "rgba(255,255,255,0.7)",
         // Terminal traffic lights + the one accent allowed for "online" cues.
@@ -41,8 +44,8 @@ export default {
         },
       },
       fontFamily: {
-        display: ['"Nunito Variable"', "system-ui", "-apple-system", "sans-serif"],
-        sans: ['"Inter Variable"', "system-ui", "-apple-system", "sans-serif"],
+        display: ['"Oxanium"', "system-ui", "sans-serif"],
+        sans: ['"IBM Plex Sans"', "system-ui", "sans-serif"],
         mono: ['"JetBrains Mono Variable"', "ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
       },
       fontSize: {
@@ -63,7 +66,7 @@ export default {
         md: "8px",
         lg: "12px",
         xl: "16px",
-        pill: "9999px",
+        pill: "2px",
       },
       spacing: {
         section: "5.5rem",
