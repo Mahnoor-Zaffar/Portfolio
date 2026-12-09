@@ -59,6 +59,8 @@ src/
 
 | Feature | Details |
 |---|---|
+| **Featured engineering work** | CuePilot and Tayari.ai surfaced first with direct, inspectable evidence |
+| **Merged upstream work** | Verified contribution highlights linked directly to merged pull requests |
 | **Career evolution** | Four chapters from backend foundations to AI leadership |
 | **AI architecture UI** | Industrial dark interface with amber and cyan system signals |
 | **Architecture records** | Ownership, constraints, topology, decision tradeoffs, evidence, and impact for four flagship systems |
@@ -73,8 +75,8 @@ src/
 
 ## Selected Case Studies
 
-- **Tayari.ai** — real-time, context-aware technical interview practice
 - **CuePilot** — resilient desktop AI with hybrid retrieval and measured streaming performance
+- **Tayari.ai** — real-time, context-aware technical interview practice
 - **ContainerOps AI** — governed AI-assisted container operations and recovery workflows
 - **LinkedKraft** — multilingual voice modelling and account-safe LinkedIn publishing
 
@@ -116,12 +118,12 @@ Link and button autocapture, privacy-masked session recordings, heatmaps, and sc
 
 ## Performance
 
-- **Latest production build:** 489 KB JS (161 KB gzipped), 41 KB CSS (10 KB gzipped)
+- **Latest production build:** 502 KB JS (165 KB gzipped), 44 KB CSS (10 KB gzipped)
 - **Fonts:** Self hosted Oxanium, IBM Plex Sans, and JetBrains Mono, no third party CDN
 - **Social preview:** Generated locally with Sharp and served as a static optimized PNG
 - **Caching:** 1-year immutable headers for assets via Vercel config
-- **Responsive verification:** No horizontal page overflow at 320px
-- **Quality gates:** 15 tests, TypeScript build, ESLint, and production bundling
+- **Responsive verification:** No horizontal page overflow in a true 390px mobile viewport
+- **Quality gates:** 19 tests, TypeScript build, ESLint, and production bundling
 
 ## Deployment
 

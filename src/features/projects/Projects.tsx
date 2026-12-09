@@ -4,12 +4,14 @@ import { Reveal } from "@/components/Reveal";
 import { trackEvent } from "@/lib/posthog";
 import { useTrackInView } from "@/hooks/useTrackInView";
 
-function CaseStudyCard({ study, index }: { study: CaseStudy; index: number }) {
+export function CaseStudyCard({ study, index, idPrefix = "selected" }: { study: CaseStudy; index: number; idPrefix?: string }) {
   const cardRef = useTrackInView(() => trackEvent("project_view", { project_name: study.name, project_domain: study.domain }));
   const destination = study.href.includes("github.com") ? "github" : "product";
+  const slug = study.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+  const headingId = `${idPrefix}-${slug}`;
 
   return (
-    <article ref={cardRef} className="case-study group overflow-hidden border border-hairline bg-surface-card">
+    <article id={`case-${slug}`} ref={cardRef} className="case-study group scroll-mt-24 overflow-hidden border border-hairline bg-surface-card" aria-labelledby={headingId}>
       <header className="case-study-header grid gap-6 border-b border-hairline p-6 sm:p-8 lg:grid-cols-[8rem_1fr_auto] lg:items-start">
         <div>
           <span className="eyebrow text-signal">ARC record</span>
@@ -17,7 +19,7 @@ function CaseStudyCard({ study, index }: { study: CaseStudy; index: number }) {
         </div>
         <div className="max-w-3xl">
           <span className="eyebrow text-signal">{study.domain}</span>
-          <h3 className="mt-2 text-fluid-xl font-bold uppercase leading-none">{study.name}</h3>
+          <h3 id={headingId} className="mt-2 text-fluid-xl font-bold uppercase leading-none">{study.name}</h3>
           <p className="mt-4 text-fluid-base leading-relaxed text-body">{study.tagline}</p>
         </div>
         <a href={study.href} target="_blank" rel="noreferrer" onClick={() => trackEvent("case_study_click", { project_name: study.name, destination, url: study.href })} className="pill-ghost self-start">
@@ -109,11 +111,12 @@ function CaseStudyCard({ study, index }: { study: CaseStudy; index: number }) {
 
 export function Projects() {
   const sectionRef = useTrackInView(() => trackEvent("section_view", { section: "systems" }));
+  const selectedProjects = projects.items.filter((study) => study.name === "ContainerOps AI" || study.name === "LinkedKraft");
   return (
     <Section id="systems" className="section-grid border-b border-hairline" ref={sectionRef}>
-      <SectionHeading eyebrow="Architecture records" index="03" title={projects.heading} description={projects.description} />
+      <SectionHeading eyebrow="Selected architecture records" index="05" title="Selected work" description="Additional systems showing governed infrastructure automation and multilingual AI product architecture." />
       <Reveal stagger className="mt-12 grid gap-8">
-        {projects.items.map((study, index) => <CaseStudyCard key={study.name} study={study} index={index} />)}
+        {selectedProjects.map((study, index) => <CaseStudyCard key={study.name} study={study} index={index} />)}
       </Reveal>
       <a href={projects.more.href} target="_blank" rel="noreferrer" onClick={() => trackEvent("github_click", { location: "projects_more", url: projects.more.href })} className="pill-ghost mt-9">{projects.more.label} ↗</a>
     </Section>

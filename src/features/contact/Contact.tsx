@@ -12,7 +12,7 @@ export function Contact() {
         <Reveal className="system-panel overflow-hidden">
           <div className="grid lg:grid-cols-[0.85fr_1.15fr]">
             <div className="border-b border-hairline p-7 sm:p-10 lg:border-b-0 lg:border-r">
-              <p className="eyebrow text-accent">07 // Secure transmission</p>
+              <p className="eyebrow text-accent">09 // Secure transmission</p>
               <h2 className="mt-5 font-display text-fluid-2xl font-bold uppercase leading-none">{contact.heading}<span className="text-accent">.</span></h2>
               <p className="mt-6 max-w-reading text-fluid-lg leading-relaxed text-body">{contact.message}</p>
               <dl className="mt-9 space-y-4 border-t border-hairline pt-6 font-mono text-fluid-caption">

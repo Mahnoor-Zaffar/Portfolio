@@ -8,7 +8,7 @@ export function Services() {
   const sectionRef = useTrackInView(() => trackEvent("section_view", { section: "capabilities" }));
   return (
     <Section id="capabilities" className="section-grid border-b border-hairline" ref={sectionRef}>
-      <SectionHeading eyebrow="Architecture modules" index="02" title={capabilities.heading} description={capabilities.description} />
+      <SectionHeading eyebrow="Architecture modules" index="04" title={capabilities.heading} description={capabilities.description} />
       <Reveal stagger className="mt-12 grid gap-5 md:grid-cols-2">
         {capabilities.items.map((capability) => (
           <article key={capability.code} className="cyber-card group flex min-h-full flex-col p-6 sm:p-8">

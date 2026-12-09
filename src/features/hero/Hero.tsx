@@ -23,8 +23,8 @@ export function Hero() {
     <section ref={sectionRef} id="home" className="hero-grid relative overflow-hidden border-b border-hairline pb-section pt-28 sm:pt-32">
       <div className="hero-orb hero-orb-amber" aria-hidden />
       <div className="hero-orb hero-orb-cyan" aria-hidden />
-      <div className="shell relative z-10 grid min-w-0 gap-12 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] lg:items-end">
-        <div ref={contentRef} className="min-w-0">
+      <div className="shell relative z-10 grid min-w-0 grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] lg:items-end">
+        <div ref={contentRef} className="min-w-0 max-w-full overflow-hidden">
           <div className="flex flex-wrap items-center gap-4">
             <span className="signal-label"><span className="status-dot" /> {profile.status}</span>
             <span className="font-mono text-fluid-caption uppercase tracking-widest text-mute">FOCUS // PRODUCTION AI SYSTEMS</span>
@@ -33,13 +33,21 @@ export function Hero() {
           <h1 className="mt-4 max-w-5xl font-display text-fluid-hero font-bold uppercase leading-[0.86] tracking-[-0.055em]">
             {profile.firstName}<br /><span className="text-outline">{profile.lastName}</span><span className="text-accent">.</span>
           </h1>
-          <p className="mt-8 max-w-3xl font-display text-fluid-xl font-semibold leading-tight text-ink">{hero.headline}</p>
+          <p className="mt-8 max-w-3xl break-words font-display text-fluid-xl font-semibold leading-tight text-ink [text-wrap:wrap]">{hero.headline}</p>
           <p className="mt-5 max-w-reading break-words text-fluid-lg leading-relaxed text-body">{hero.tagline}</p>
           <div className="mt-9 flex flex-wrap gap-3">
-            <a href="#contact" onClick={() => trackEvent("contact_click", { source: "hero" })} className="pill-primary h-12 px-7">{hero.primaryAction}<span aria-hidden>↗</span></a>
-            <a href="#evolution" className="pill-ghost h-12 px-7">{hero.secondaryAction}</a>
+            <a href="#featured-work" className="pill-primary h-12 max-w-full whitespace-normal px-7 text-center">{hero.primaryAction}<span aria-hidden>↓</span></a>
+            <a href="#contact" onClick={() => trackEvent("contact_click", { source: "hero" })} className="pill-ghost h-12 max-w-full whitespace-normal px-7 text-center">{hero.secondaryAction}</a>
             {profile.resumeUrl && <a href={profile.resumeUrl} target="_blank" rel="noreferrer" download onClick={() => trackEvent("resume_download", { url: profile.resumeUrl })} className="pill-ghost h-12 px-7">Résumé ↓</a>}
           </div>
+          <nav className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3" aria-label="Featured case studies">
+            <span className="font-mono text-fluid-caption uppercase tracking-widest text-mute">Go directly to</span>
+            {hero.projectLinks.map((project) => (
+              <a key={project.href} href={project.href} className="font-mono text-fluid-caption uppercase tracking-widest text-signal transition-colors hover:text-ink focus-visible:text-ink">
+                {project.label} ↓
+              </a>
+            ))}
+          </nav>
           <div className="mt-7 flex items-center gap-5">
             {socials.filter((item) => item.label !== "Email").map((social) => (
               <a key={social.label} href={social.href} target="_blank" rel="noopener noreferrer" onClick={() => trackEvent(social.label === "GitHub" ? "github_click" : "linkedin_click", { location: "hero", url: social.href })} className="font-mono text-fluid-caption uppercase tracking-widest text-mute transition-colors hover:text-signal">{social.label} ↗</a>

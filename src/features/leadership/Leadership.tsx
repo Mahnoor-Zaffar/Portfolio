@@ -9,7 +9,7 @@ export function Leadership() {
 
   return (
     <Section id="leadership" ref={sectionRef} className="section-grid border-b border-hairline">
-      <SectionHeading eyebrow="Execution protocol" index="05" title={leadership.heading} description={leadership.description} />
+      <SectionHeading eyebrow="Execution protocol" index="07" title={leadership.heading} description={leadership.description} />
       <div className="mt-12 grid gap-px border border-hairline bg-hairline lg:grid-cols-2">
         {leadership.principles.map((principle) => (
           <Reveal key={principle.number} className="group bg-surface-card p-6 sm:p-8">

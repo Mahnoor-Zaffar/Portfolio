@@ -28,7 +28,7 @@ export function Experience() {
 
   return (
     <Section id="evolution" className="section-grid border-b border-hairline" ref={sectionRef}>
-      <SectionHeading eyebrow="Career narrative" index="01" title={career.heading} description={career.description} />
+      <SectionHeading eyebrow="Career narrative" index="03" title={career.heading} description={career.description} />
 
       <Reveal className="evolution-thesis mt-10 grid overflow-hidden border border-hairline bg-surface-card lg:grid-cols-[10rem_1fr]">
         <div className="border-b border-hairline bg-accent/5 p-6 lg:border-b-0 lg:border-r lg:p-8">

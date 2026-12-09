@@ -9,6 +9,8 @@ import { Leadership } from "@/features/leadership/Leadership";
 import { Writing } from "@/features/writing/Writing";
 import { Skills } from "@/features/skills/Skills";
 import { Contact } from "@/features/contact/Contact";
+import { FeaturedWork } from "@/features/featured/FeaturedWork";
+import { UpstreamWork } from "@/features/upstream/UpstreamWork";
 
 export default function App() {
   return (
@@ -23,6 +25,8 @@ export default function App() {
       <Header />
       <main>
         <Hero />
+        <FeaturedWork />
+        <UpstreamWork />
         <Experience />
         <Services />
         <Projects />

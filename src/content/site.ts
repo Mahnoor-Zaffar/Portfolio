@@ -38,6 +38,19 @@ export type CaseStudy = {
 };
 export type Article = { title: string; date: string; readTime: string; href: string; publishedAt?: string };
 export type SocialLink = { label: string; href: string; handle: string };
+export type FeaturedProject = {
+  name: string;
+  description: string;
+  engineeringDetail: string;
+  evidenceLabel: string;
+  evidenceHref: string;
+};
+export type UpstreamContribution = {
+  project: string;
+  area: string;
+  contribution: string;
+  href: string;
+};
 
 export const profile = {
   firstName: "Mahnoor",
@@ -54,6 +67,7 @@ export const profile = {
 } as const;
 
 export const nav: NavLink[] = [
+  { label: "Work", href: "#featured-work" },
   { label: "Evolution", href: "#evolution" },
   { label: "Capabilities", href: "#capabilities" },
   { label: "Systems", href: "#systems" },
@@ -64,17 +78,73 @@ export const nav: NavLink[] = [
 
 export const hero = {
   eyebrow: "Senior AI Engineer // AI Solutions Architect",
-  headline: "I architect AI systems that move work forward.",
+  headline: "I build real-time AI systems that recover from failures and can be measured.",
   tagline:
     "From secure Python foundations to agentic workflows and RAG platforms, I turn ambitious AI ideas into reliable systems that teams can operate, trust, and scale.",
-  primaryAction: "Discuss an AI initiative",
-  secondaryAction: "Trace my evolution",
+  primaryAction: "View case studies",
+  secondaryAction: "Discuss a project",
+  projectLinks: [
+    { label: "CuePilot", href: "#case-cuepilot" },
+    { label: "Tayari.ai", href: "#case-tayari-ai" },
+  ],
   system: [
     { label: "architecture", value: "production ready" },
     { label: "specialism", value: "RAG · agents · automation" },
     { label: "delivery", value: "strategy → shipped system" },
     { label: "leadership", value: "technical execution" },
   ],
+} as const;
+
+export const featuredWork = {
+  heading: "Featured engineering work",
+  description:
+    "Two evidence-first systems that show how I design real-time AI for recovery, measurement, and complete product delivery. Each summary opens into a detailed architecture record.",
+  items: [
+    {
+      name: "CuePilot",
+      description: "A real-time desktop copilot built around transport failure, retrieval quality, degraded infrastructure, and observable recovery.",
+      engineeringDetail: "A typed, ordered WebSocket protocol preserves text through backpressure, cancellation, reconnects, and partial provider failure.",
+      evidenceLabel: "View benchmark results",
+      evidenceHref: "https://github.com/Mahnoor-Zaffar/CuePilot-Real-Time-Hybrid-Autonomous-Assistant/blob/main/docs/METRICS.md",
+    },
+    {
+      name: "Tayari.ai",
+      description: "A context-aware interview platform that connects session setup, live practice, code execution, and structured evaluation.",
+      engineeringDetail: "A replayable WebSocket state machine restores interview context after reconnects and persists sessions across service restarts.",
+      evidenceLabel: "View source",
+      evidenceHref: "https://github.com/Mahnoor-Zaffar/Tayari.ai",
+    },
+  ] satisfies FeaturedProject[],
+} as const;
+
+export const upstreamWork = {
+  heading: "Merged upstream work",
+  description:
+    "18 external merges across 10 upstream repositories, verified against the public contribution record on 3 December 2026. These three contributions show the strongest systems, performance, and backend work.",
+  items: [
+    {
+      project: "Temporal Rust SDK",
+      area: "Distributed systems · observability",
+      contribution: "Corrected worker heartbeat metrics for buffered and custom metrics backends.",
+      href: "https://github.com/temporalio/sdk-rust/pull/1593",
+    },
+    {
+      project: "VidXP",
+      area: "Video intelligence · performance engineering",
+      contribution: "Added a reproducible video-indexing benchmark that can flag performance regressions.",
+      href: "https://github.com/grayhatdevelopers/vidxp/pull/128",
+    },
+    {
+      project: "CodeBloom",
+      area: "Backend engineering · security · testing",
+      contribution: "Hardened the backend API and added its first automated test suite, covering 105 tests.",
+      href: "https://github.com/Eraj67/CodeBloom/pull/4",
+    },
+  ] satisfies UpstreamContribution[],
+  record: {
+    label: "View full contribution record",
+    href: "https://github.com/Mahnoor-Zaffar/oss-contributions",
+  },
 } as const;
 
 export const stats: Stat[] = [
@@ -155,13 +225,13 @@ export const career = {
       organization: "NetOps Technology",
       context: "Architecture meets execution",
       narrative:
-        "Today I bridge executive intent, engineering reality, and delivery. I lead the technical decisions and operating rhythms that turn complex client goals into secure, scalable releases, helping teams move from an ambitious idea to a system they can support in production.",
+        "Today I own end-to-end technical execution across client delivery, translating requirements into roadmaps and coordinating engineering, quality, and product work through release.",
       lesson: "Architecture includes how teams decide, deliver, and recover.",
       unlocked: "AI solution architecture and execution leadership across the full delivery cycle.",
       evidence: [
-        "Lead engineering, quality, and product teams across full delivery cycles.",
-        "Architect repeatable workflows that reduce scope drift and protect release quality.",
-        "Translate client requirements into high return technical roadmaps.",
+        "Own project delivery and technical execution across engineering, quality, and product teams.",
+        "Introduced repeatable scoping, engineering handoff, quality, and release workflows.",
+        "Partner with executive leadership to translate client requirements into technical roadmaps.",
       ],
       milestone: "Los Angeles, United States · Remote · Full time",
     },
@@ -246,14 +316,14 @@ export const projects: { heading: string; description: string; items: CaseStudy[
         { choice: "Graceful degradation", why: "Keep the core assistant usable when Redis, Postgres, or a hosted model is unavailable.", tradeoff: "Fallback stores need the same interfaces and clear degraded-state reporting." },
       ],
       evidence: [
-        { value: "~1.1ms", label: "P95 gateway overhead" },
-        { value: "88%", label: "Hybrid recall at five" },
-        { value: "−49.7%", label: "Frames, with no text loss" },
+        { value: "~1.1ms", label: "Benchmark: p95 gateway overhead" },
+        { value: "88%", label: "Benchmark: hybrid recall@5" },
+        { value: "−49.7%", label: "Benchmark: frames, no text loss" },
       ],
       impact: "The assistant remains inspectable and useful through infrastructure loss, can run without an API key, and makes latency, sources, and degraded states visible instead of hiding them.",
       tags: ["Electron", "FastAPI", "pgvector", "Redis", "OpenTelemetry"],
-      href: "https://github.com/Mahnoor-Zaffar/CuePilot-Real-Time-Hybrid-Autonomous-Assistant",
-      linkLabel: "Review benchmarks",
+      href: "https://github.com/Mahnoor-Zaffar/CuePilot-Real-Time-Hybrid-Autonomous-Assistant/blob/main/docs/METRICS.md",
+      linkLabel: "View benchmark results",
     },
     {
       name: "ContainerOps AI",
@@ -294,16 +364,16 @@ export const projects: { heading: string; description: string; items: CaseStudy[
       name: "LinkedKraft",
       domain: "Multilingual AI product",
       tagline: "A LinkedIn writing system designed around native voice, language-specific conventions, and account-safe publishing.",
-      role: "AI product architect · engineer",
+      role: "Product architecture · multilingual AI and publishing safeguards",
       scope: "Voice modelling, safety, and publishing",
-      status: "Live product · first 100 accounts",
+      status: "Live product",
       problem: "English-first writing tools translate into other languages but rarely sound native. One-time voice cloning also drifts because it never learns from the posts that actually perform.",
       constraints: [
         "Every language needs native hooks, rhythm, and formatting conventions.",
         "A voice model must improve from real performance without becoming generic.",
         "Publishing must avoid scraping, credential sharing, and engagement bots.",
       ],
-      solution: "I helped shape a product with a separate voice model per language, RTL-native Arabic, performance-informed retraining, on-device reach checks, scheduling, and publishing through LinkedIn's official API.",
+      solution: "I owned the architecture decisions for separate voice models per language, RTL-native Arabic, performance-informed retraining, on-device reach checks, scheduling, and publishing through LinkedIn's official API.",
       architecture: [
         { label: "Voice intake", detail: "Private writing samples and language context" },
         { label: "Voice DNA", detail: "Language-specific style model" },
@@ -317,7 +387,7 @@ export const projects: { heading: string; description: string; items: CaseStudy[
       ],
       evidence: [
         { value: "30+", label: "Supported languages" },
-        { value: "100", label: "Initial accounts" },
+        { value: "RTL", label: "Native Arabic path" },
         { value: "API", label: "Official publishing path" },
       ],
       impact: "Multilingual professionals can publish in a voice that fits their language and audience without scraping, engagement bots, or handing an automation tool their LinkedIn password.",

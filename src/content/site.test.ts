@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { profile, nav, projects, skills, socials, career, capabilities, leadership, writing } from "@/content/site";
+import { profile, nav, projects, skills, socials, career, capabilities, leadership, writing, featuredWork, upstreamWork, hero } from "@/content/site";
 
 describe("site content", () => {
   it("has core profile fields", () => {
@@ -18,10 +18,26 @@ describe("site content", () => {
     expect(nav.length).toBeGreaterThan(0);
     expect(nav.some((l) => l.href === "#systems")).toBe(true);
     expect(nav.some((l) => l.href === "#leadership")).toBe(true);
+    expect(nav[0]).toEqual({ label: "Work", href: "#featured-work" });
     for (const link of nav) {
       expect(link.label).toBeTruthy();
       expect(link.href.startsWith("#")).toBe(true);
     }
+  });
+
+  it("puts evidence-first work in the hero path", () => {
+    expect(hero.headline).toBe("I build real-time AI systems that recover from failures and can be measured.");
+    expect(hero.primaryAction).toBe("View case studies");
+    expect(featuredWork.items.map((project) => project.name)).toEqual(["CuePilot", "Tayari.ai"]);
+    expect(featuredWork.items[0].evidenceHref).toContain("docs/METRICS.md");
+    expect(featuredWork.items[1].evidenceLabel).toBe("View source");
+  });
+
+  it("links the verified upstream contribution record", () => {
+    expect(upstreamWork.description).toContain("18 external merges across 10 upstream repositories");
+    expect(upstreamWork.items).toHaveLength(3);
+    expect(upstreamWork.items[2].contribution).toContain("105 tests");
+    expect(upstreamWork.record.href).toBe("https://github.com/Mahnoor-Zaffar/oss-contributions");
   });
 
   it("keeps four evidence-based system case studies", () => {
@@ -41,6 +57,8 @@ describe("site content", () => {
       expect(p.tags.length).toBeGreaterThan(0);
       expect(p.href).toMatch(/^https?:\/\//);
     }
+    const linkedKraft = projects.items.find((project) => project.name === "LinkedKraft");
+    expect(JSON.stringify(linkedKraft)).not.toContain("Initial accounts");
   });
 
   it("links to the understated engineering notes archive", () => {

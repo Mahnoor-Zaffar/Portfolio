@@ -18,7 +18,7 @@ export function Skills() {
 
   return (
     <Section id="stack" className="section-grid border-b border-hairline" ref={sectionRef}>
-      <SectionHeading eyebrow="Capability matrix" index="06" title={skills.heading} description={skills.description} />
+      <SectionHeading eyebrow="Capability matrix" index="08" title={skills.heading} description={skills.description} />
       <div className="mt-12 grid min-w-0 max-w-full overflow-hidden border border-hairline bg-hairline lg:grid-cols-[minmax(0,0.34fr)_minmax(0,0.66fr)]">
         <div className="min-w-0 bg-surface-card p-4 sm:p-6" role="tablist" aria-label="Technical capability categories">
           {skills.groups.map((group, index) => {

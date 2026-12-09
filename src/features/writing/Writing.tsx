@@ -29,7 +29,7 @@ export function Writing() {
     <Section id="field-notes" ref={sectionRef} className="border-b border-hairline bg-surface-soft/40">
       <Reveal className="grid gap-8 lg:grid-cols-[0.72fr_1.28fr] lg:items-start">
         <div className="max-w-md">
-          <span className="eyebrow">04 // off the main channel</span>
+          <span className="eyebrow">06 // off the main channel</span>
           <h2 className="mt-3 text-fluid-xl font-bold uppercase leading-none">{writing.heading}</h2>
           <p className="mt-4 text-fluid-sm leading-relaxed text-mute">{writing.description}</p>
           <p className="mt-4 font-mono text-xs uppercase tracking-widest text-signal" role="status" aria-live="polite">
