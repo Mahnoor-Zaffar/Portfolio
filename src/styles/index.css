@@ -68,6 +68,20 @@
   .cyber-card { @apply relative border border-hairline bg-surface-card transition duration-300; clip-path: polygon(0 0, calc(100% - 1rem) 0, 100% 1rem, 100% 100%, 0 100%); }
   .cyber-card::before { content: ""; @apply absolute left-0 top-0 h-px w-16 bg-accent; }
   .cyber-card:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--hairline)); transform: translateY(-2px); }
+  .evolution-thesis { position: relative; clip-path: polygon(0 0, calc(100% - 1rem) 0, 100% 1rem, 100% 100%, 0 100%); background-image: linear-gradient(110deg, color-mix(in srgb, var(--accent) 5%, transparent), transparent 45%, color-mix(in srgb, var(--signal) 4%, transparent)); }
+  .evolution-thesis::after { content: ""; position: absolute; right: 0; top: 0; width: 5rem; height: 1px; background: var(--signal); }
+  .evolution-map-step { transition: background-color var(--motion-base), color var(--motion-base); }
+  .evolution-map-step::after { content: ""; position: absolute; left: 0; bottom: -1px; width: 0; height: 1px; background: var(--signal); transition: width var(--motion-slow); }
+  .evolution-map-step.is-complete { background: color-mix(in srgb, var(--accent) 4%, transparent); }
+  .evolution-map-step.is-active { background: color-mix(in srgb, var(--signal) 7%, transparent); }
+  .evolution-map-step.is-active::after { width: 100%; }
+  .evolution-map-step.is-active span:last-child { color: var(--ink); }
+  .evolution-rail-progress { transition: height var(--motion-slow) cubic-bezier(0.22, 1, 0.36, 1); box-shadow: 0 0 1rem color-mix(in srgb, var(--signal) 45%, transparent); }
+  .evolution-card { transition: border-color var(--motion-base), background-color var(--motion-base), transform var(--motion-base), box-shadow var(--motion-base); }
+  .evolution-card[data-active="true"] { border-color: color-mix(in srgb, var(--signal) 48%, var(--hairline)); background: color-mix(in srgb, var(--signal) 3%, var(--surface-card)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--signal) 8%, transparent), 0 1.5rem 4rem color-mix(in srgb, var(--signal) 5%, transparent); transform: translateX(0.25rem); }
+  .evolution-card[data-active="true"]::before { width: 8rem; background: var(--signal); }
+  .evolution-node, .evolution-phase { transition: border-color var(--motion-base), background-color var(--motion-base), color var(--motion-base), box-shadow var(--motion-base); }
+  .evolution-node.bg-signal { box-shadow: 0 0 1rem color-mix(in srgb, var(--signal) 75%, transparent); }
   .case-study { position: relative; isolation: isolate; clip-path: polygon(0 0, calc(100% - 1rem) 0, 100% 1rem, 100% 100%, 0 100%); transition: border-color var(--motion-base), transform var(--motion-base); }
   .case-study::before { content: ""; position: absolute; z-index: 1; left: 0; top: 0; width: 5rem; height: 1px; background: var(--signal); }
   .case-study::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0.45; background: linear-gradient(90deg, transparent 0 74%, color-mix(in srgb, var(--signal) 3%, transparent) 74% 74.15%, transparent 74.15%); }
@@ -100,5 +114,6 @@
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
   .cyber-card:hover { transform: none; }
+  .evolution-card[data-active="true"] { transform: none; }
   .case-study:hover { transform: none; }
 }

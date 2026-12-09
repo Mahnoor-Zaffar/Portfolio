@@ -69,6 +69,11 @@ describe("site content", () => {
       "AI systems engineering",
       "AI leadership",
     ]);
+    for (const chapter of career.chapters) {
+      expect(chapter.signal).toBeTruthy();
+      expect(chapter.lesson.length).toBeGreaterThan(20);
+      expect(chapter.unlocked.length).toBeGreaterThan(20);
+    }
     const copy = JSON.stringify({ career, capabilities, leadership });
     for (const privateClient of ["Elvoro", "DataAnnotation", "Storetasker", "Humble Echo"]) {
       expect(copy).not.toContain(privateClient);

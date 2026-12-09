@@ -6,12 +6,15 @@ export type Capability = { code: string; title: string; description: string; out
 export type SkillGroup = { id: string; command: string; label: string; items: string[] };
 export type CareerChapter = {
   phase: string;
+  signal: string;
   period: string;
   title: string;
   role: string;
   organization: string;
   context: string;
   narrative: string;
+  lesson: string;
+  unlocked: string;
   evidence: string[];
   milestone?: string;
 };
@@ -84,17 +87,22 @@ export const stats: Stat[] = [
 export const career = {
   heading: "The evolution",
   description:
-    "I did not jump into AI through prompts alone. I arrived through backend discipline, complete product delivery, and a growing obsession with systems that can reason and act.",
+    "I did not arrive in AI through prompts alone. I built toward it, layer by layer, beginning with dependable backends, expanding into complete product delivery, and then designing systems that can retrieve knowledge, use tools, learn from feedback, and remain accountable to people.",
+  thesis:
+    "Each chapter added a capability I still use today. Backend engineering taught me to protect reliability. Full stack ownership connected technical decisions to the user journey. AI engineering added retrieval, agents, evaluation, and human review. Leadership turned those lessons into architecture and delivery systems that teams can operate at scale.",
   chapters: [
     {
       phase: "01",
+      signal: "Build the foundation",
       period: "Jul 2023 — Dec 2023",
       title: "Backend foundations",
       role: "Independent Python Engineer",
       organization: "Remote client work",
       context: "The reliability layer",
       narrative:
-        "I started where durable products start: APIs, authentication, data models, and services that behave predictably under real use.",
+        "I started where durable products start: beneath the interface. Building APIs, authentication, data models, and operational services taught me that clever features mean little when the foundation is difficult to trust.",
+      lesson: "Reliability comes before intelligence.",
+      unlocked: "A backend foundation strong enough to support more ambitious products.",
       evidence: [
         "Built secure Python APIs and authentication services.",
         "Designed PostgreSQL schemas around real operational workflows.",
@@ -103,13 +111,16 @@ export const career = {
     },
     {
       phase: "02",
+      signal: "Own the journey",
       period: "2024 — 2025",
       title: "Full stack delivery",
       role: "Independent Product Engineer",
       organization: "Remote client engagements",
       context: "From service to complete product",
       narrative:
-        "Backend ownership expanded into the interface and delivery layer. I began shipping the entire journey, connecting Python systems to focused React and TypeScript experiences.",
+        "Backend ownership expanded into the interface and delivery layer. I began shipping the entire journey, connecting Python services to focused React and TypeScript experiences and seeing how architecture choices shape real user behaviour.",
+      lesson: "A system is only complete when the whole experience works.",
+      unlocked: "Product thinking across the interface, API, data, and release path.",
       evidence: [
         "Delivered responsive product interfaces and API integrations.",
         "Improved performance and conversion focused user journeys.",
@@ -118,13 +129,16 @@ export const career = {
     },
     {
       phase: "03",
+      signal: "Add intelligence",
       period: "2025 — Oct 2026",
       title: "AI systems engineering",
       role: "AI Automation Engineer",
       organization: "Independent engineering · VORTEX TECH",
       context: "Intelligence becomes infrastructure",
       narrative:
-        "The product layer became intelligent. I moved into retrieval, agents, model evaluation, automation, and human review, while deepening the machine learning fundamentals underneath them.",
+        "The product layer became intelligent. I moved beyond isolated model calls into retrieval, agents, evaluation, automation, and human review, while deepening the machine learning fundamentals underneath them. The question changed from whether AI could answer to whether the complete system could be trusted to act.",
+      lesson: "Useful AI needs context, controls, and feedback loops.",
+      unlocked: "Production RAG, agentic workflows, model evaluation, and governed automation.",
       evidence: [
         "Built RAG pipelines that made business knowledge searchable and dependable.",
         "Integrated OpenAI and Anthropic models with validation, monitoring, and cost controls.",
@@ -134,13 +148,16 @@ export const career = {
     },
     {
       phase: "04",
+      signal: "Scale the decisions",
       period: "Sep 2026 — Present",
       title: "AI leadership",
       role: "Head of Execution · Senior AI Engineer",
       organization: "NetOps Technology",
       context: "Architecture meets execution",
       narrative:
-        "Today I bridge executive intent, engineering reality, and delivery. I lead the systems and operating rhythms that turn complex client goals into secure, scalable releases.",
+        "Today I bridge executive intent, engineering reality, and delivery. I lead the technical decisions and operating rhythms that turn complex client goals into secure, scalable releases, helping teams move from an ambitious idea to a system they can support in production.",
+      lesson: "Architecture includes how teams decide, deliver, and recover.",
+      unlocked: "AI solution architecture and execution leadership across the full delivery cycle.",
       evidence: [
         "Lead engineering, quality, and product teams across full delivery cycles.",
         "Architect repeatable workflows that reduce scope drift and protect release quality.",
