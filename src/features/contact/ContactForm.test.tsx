@@ -55,7 +55,22 @@ describe("ContactForm", () => {
       const mock = vi.mocked(trackEvent);
       expect(mock).toHaveBeenCalledTimes(1);
       expect(mock.mock.calls[0][0]).toBe("contact_form_sent");
-      expect(mock.mock.calls[0][1]).toEqual({ name: "Jane" });
+      expect(mock.mock.calls[0][1]).toEqual({});
     });
+  });
+
+  it("silently rejects submissions that fill the honeypot", () => {
+    const { container } = render(<ContactForm />);
+    fireEvent.change(screen.getByPlaceholderText("Your name"), { target: { value: "Bot" } });
+    fireEvent.change(screen.getByPlaceholderText("you@example.com"), { target: { value: "bot@example.com" } });
+    fireEvent.change(screen.getByPlaceholderText(/Tell me about your project/i), { target: { value: "Automated message" } });
+    const honeypot = container.querySelector<HTMLInputElement>('[name="botcheck"]');
+    expect(honeypot).not.toBeNull();
+    fireEvent.change(honeypot!, { target: { value: "filled" } });
+
+    fireEvent.click(screen.getByRole("button", { name: /send message/i }));
+
+    expect(mockFetch).not.toHaveBeenCalled();
+    expect(trackEvent).not.toHaveBeenCalled();
   });
 });

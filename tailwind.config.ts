@@ -1,10 +1,10 @@
 import type { Config } from "tailwindcss";
 
 /**
- * Design tokens follow the Ollama design language (see DESIGN.md):
- * paper-flat canvas, ink + neutral grays, pill geometry, hairline borders,
- * no gradients/shadows. Semantic colors are wired to CSS variables so the
- * light/dark toggle swaps the entire palette in one place (see index.css).
+ * Design tokens follow the industrial signal-grid language in DESIGN.md:
+ * a single dark canvas, amber and cyan status signals, clipped geometry,
+ * and hairline borders. Semantic colors are wired to CSS variables so the
+ * visual system stays centralized in index.css.
  */
 export default {
   darkMode: "class",

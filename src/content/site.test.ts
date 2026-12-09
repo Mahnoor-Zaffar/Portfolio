@@ -28,9 +28,15 @@ describe("site content", () => {
     expect(projects.items.map((project) => project.name)).toEqual(["Tayari.ai", "CuePilot", "ContainerOps AI", "LinkedKraft"]);
     for (const p of projects.items) {
       expect(p.name).toBeTruthy();
+      expect(p.role).toBeTruthy();
+      expect(p.scope).toBeTruthy();
+      expect(p.status).toBeTruthy();
       expect(p.problem.length).toBeGreaterThan(20);
+      expect(p.constraints).toHaveLength(3);
       expect(p.solution.length).toBeGreaterThan(20);
-      expect(p.results.length).toBe(3);
+      expect(p.architecture).toHaveLength(4);
+      expect(p.decisions).toHaveLength(3);
+      expect(p.evidence).toHaveLength(3);
       expect(p.impact.length).toBeGreaterThan(20);
       expect(p.tags.length).toBeGreaterThan(0);
       expect(p.href).toMatch(/^https?:\/\//);

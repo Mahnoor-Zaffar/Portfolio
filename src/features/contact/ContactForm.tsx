@@ -7,12 +7,15 @@ export function ContactForm() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
+  const [botcheck, setBotcheck] = useState("");
   const [status, setStatus] = useState<Status>("idle");
   const [errorMsg, setErrorMsg] = useState("");
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setErrorMsg("");
+
+    if (botcheck) return;
 
     const isValidEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
     if (!name.trim() || !isValidEmail || !message.trim()) {
@@ -21,7 +24,7 @@ export function ContactForm() {
       return;
     }
 
-    const accessKey = "86cd6deb-f484-403f-b03a-c3952b75fcad";
+    const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || "86cd6deb-f484-403f-b03a-c3952b75fcad";
 
     setStatus("sending");
 
@@ -34,16 +37,16 @@ export function ContactForm() {
           name: name.trim(),
           email: email.trim(),
           message: message.trim(),
+          botcheck,
           subject: `Portfolio enquiry from ${name.trim()}`,
         }),
       });
 
       const data = await response.json();
-      console.log("Web3Forms response:", data);
 
       if (data.success) {
         setStatus("sent");
-        trackEvent("contact_form_sent", { name: name.trim() });
+        trackEvent("contact_form_sent", {});
         setName("");
         setEmail("");
         setMessage("");
@@ -51,8 +54,7 @@ export function ContactForm() {
         setStatus("error");
         setErrorMsg(data.message || "Failed to send. Try again.");
       }
-    } catch (err) {
-      console.error("Web3Forms error:", err);
+    } catch {
       setStatus("error");
       setErrorMsg("Network error. Please email directly.");
     }
@@ -64,12 +66,23 @@ export function ContactForm() {
   const busy = status === "sending" || status === "sent";
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="mt-6 flex w-full flex-col gap-4 text-left">
+    <form onSubmit={handleSubmit} noValidate data-ph-no-capture className="mt-6 flex w-full flex-col gap-4 text-left">
+      <input
+        type="text"
+        name="botcheck"
+        value={botcheck}
+        onChange={(event) => setBotcheck(event.target.value)}
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        className="hidden"
+      />
       <div className="grid gap-3 sm:grid-cols-2">
         <label className="flex flex-col gap-1.5">
           <span className="font-mono text-fluid-caption uppercase tracking-widest text-mute">name</span>
           <input
             type="text"
+            name="name"
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Your name"
@@ -83,6 +96,7 @@ export function ContactForm() {
           <span className="font-mono text-fluid-caption uppercase tracking-widest text-mute">email</span>
           <input
             type="email"
+            name="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="you@example.com"
@@ -96,6 +110,7 @@ export function ContactForm() {
       <label className="flex flex-col gap-1.5">
         <span className="font-mono text-fluid-caption uppercase tracking-widest text-mute">message</span>
         <textarea
+          name="message"
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           placeholder="Tell me about your project…"
@@ -125,6 +140,7 @@ export function ContactForm() {
           </span>
         )}
       </div>
+      <p className="font-mono text-xs leading-relaxed text-mute">Form fields are excluded from analytics and sent securely through Web3Forms.</p>
     </form>
   );
 }

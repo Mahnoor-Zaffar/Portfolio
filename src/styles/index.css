@@ -68,10 +68,16 @@
   .cyber-card { @apply relative border border-hairline bg-surface-card transition duration-300; clip-path: polygon(0 0, calc(100% - 1rem) 0, 100% 1rem, 100% 100%, 0 100%); }
   .cyber-card::before { content: ""; @apply absolute left-0 top-0 h-px w-16 bg-accent; }
   .cyber-card:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--hairline)); transform: translateY(-2px); }
-  .case-study { position: relative; clip-path: polygon(0 0, calc(100% - 1rem) 0, 100% 1rem, 100% 100%, 0 100%); transition: border-color var(--motion-base), transform var(--motion-base); }
+  .case-study { position: relative; isolation: isolate; clip-path: polygon(0 0, calc(100% - 1rem) 0, 100% 1rem, 100% 100%, 0 100%); transition: border-color var(--motion-base), transform var(--motion-base); }
   .case-study::before { content: ""; position: absolute; z-index: 1; left: 0; top: 0; width: 5rem; height: 1px; background: var(--signal); }
+  .case-study::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0.45; background: linear-gradient(90deg, transparent 0 74%, color-mix(in srgb, var(--signal) 3%, transparent) 74% 74.15%, transparent 74.15%); }
   .case-study:hover { border-color: color-mix(in srgb, var(--signal) 35%, var(--hairline)); transform: translateY(-2px); }
+  .case-study-header { background: linear-gradient(110deg, color-mix(in srgb, var(--signal) 5%, transparent), transparent 42%, color-mix(in srgb, var(--accent) 4%, transparent)); }
   .case-label { @apply font-mono text-fluid-caption uppercase tracking-[0.16em] text-accent; }
+  .architecture-node { min-height: 9.5rem; transition: border-color var(--motion-base), background-color var(--motion-base); }
+  .architecture-node::before { content: ""; position: absolute; left: -1px; top: -1px; width: 2.25rem; height: 1px; background: var(--signal); }
+  .architecture-node:hover, .decision-card:hover, .evidence-tile:hover { border-color: color-mix(in srgb, var(--signal) 45%, var(--hairline)); background: color-mix(in srgb, var(--signal) 3%, var(--surface-soft)); }
+  .decision-card, .evidence-tile { transition: border-color var(--motion-base), background-color var(--motion-base); }
   .hero-grid, .section-grid { position: relative; }
   .hero-grid::after, .section-grid::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(90deg, transparent 49.95%, rgba(255,213,74,0.025) 50%, transparent 50.05%); }
   .text-outline { color: transparent; -webkit-text-stroke: 1px var(--ink); text-shadow: 0 0 2.5rem rgba(97,245,233,0.08); }
@@ -84,6 +90,10 @@
 @media (max-width: 639px) {
   .text-outline { -webkit-text-stroke-width: 0.75px; }
   body::before { opacity: 0.1; }
+}
+
+@media (min-width: 768px) {
+  .architecture-node:not(:last-child)::after { content: "→"; position: absolute; z-index: 2; right: -1.12rem; top: 50%; display: grid; width: 1.25rem; height: 1.25rem; place-items: center; transform: translateY(-50%); background: var(--surface-card); font-family: "JetBrains Mono", monospace; font-size: 0.75rem; color: var(--signal); }
 }
 
 @media (prefers-reduced-motion: reduce) {

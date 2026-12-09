@@ -4,8 +4,8 @@ import posthog from "posthog-js";
  * PostHog product analytics — full insights mode.
  *
  * Features enabled:
- * - Autocapture: tracks all clicks, changes, inputs automatically
- * - Session recording: watch actual user sessions (no PII captured)
+ * - Autocapture: tracks link and button interactions
+ * - Session recording: watches anonymous sessions with all form inputs masked
  * - Heatmaps: see where people click most
  * - Scroll tracking: see how far visitors scroll
  * - Custom events: section views, interactions, UTM parameters
@@ -24,6 +24,8 @@ export type PostHogEventName =
   | "portfolio_view"
   | "project_view"
   | "section_view"
+  | "case_study_click"
+  | "article_click"
   | "github_click"
   | "demo_click"
   | "contact_click"
@@ -37,10 +39,12 @@ export type PostHogEventProps = {
   portfolio_view: { path?: string; referrer?: string; utm_source?: string; utm_medium?: string; utm_campaign?: string };
   project_view: { project_name: string; project_domain?: string };
   section_view: { section: string };
+  case_study_click: { project_name: string; destination: "github" | "product"; url?: string };
+  article_click: { article_title: string; location: "archive" | "article"; url?: string };
   github_click: { location: string; project_name?: string; url?: string };
   demo_click: { project_name: string; url?: string };
   contact_click: { source: string };
-  contact_form_sent: { name: string };
+  contact_form_sent: Record<string, never>;
   resume_download: { url?: string };
   linkedin_click: { location: string; url?: string };
   skill_category_click: { category: string };
@@ -53,8 +57,8 @@ export function initPostHog(): void {
   posthog.init(POSTHOG_KEY, {
     api_host: POSTHOG_HOST,
     autocapture: {
-      dom_event_allowlist: ["click", "change"],
-      element_allowlist: ["a", "button", "input", "textarea", "select"],
+      dom_event_allowlist: ["click"],
+      element_allowlist: ["a", "button"],
       css_selector_allowlist: [
         '[role="tab"]',
         '[role="button"]',
@@ -67,10 +71,7 @@ export function initPostHog(): void {
     capture_pageleave: true,
     disable_session_recording: false,
     session_recording: {
-      maskAllInputs: false,
-      maskInputOptions: {
-        password: true,
-      },
+      maskAllInputs: true,
     },
     persistence: "localStorage+cookie",
   });

@@ -19,15 +19,21 @@ export type CaseStudy = {
   name: string;
   domain: string;
   tagline: string;
+  role: string;
+  scope: string;
+  status: string;
   problem: string;
+  constraints: string[];
   solution: string;
-  results: string[];
+  architecture: { label: string; detail: string }[];
+  decisions: { choice: string; why: string; tradeoff: string }[];
+  evidence: { value: string; label: string }[];
   impact: string;
   tags: string[];
   href: string;
   linkLabel: string;
 };
-export type Article = { title: string; date: string; readTime: string; href: string };
+export type Article = { title: string; date: string; readTime: string; href: string; publishedAt?: string };
 export type SocialLink = { label: string; href: string; handle: string };
 
 export const profile = {
@@ -166,9 +172,32 @@ export const projects: { heading: string; description: string; items: CaseStudy[
       name: "Tayari.ai",
       domain: "Interview intelligence",
       tagline: "Context-aware technical interview practice, built as a resilient product rather than a scripted chatbot.",
+      role: "Product architect · AI engineer",
+      scope: "End-to-end platform architecture",
+      status: "Production-grade build",
       problem: "Generic mock interviews ignore the candidate's resume, target role, and learning history. The result is practice without continuity and feedback too vague to guide the next attempt.",
+      constraints: [
+        "Candidate context must shape every interview round.",
+        "Voice, coding, and evaluation must share resumable session state.",
+        "Untrusted code must stay isolated from application services.",
+      ],
       solution: "I designed a real-time voice platform that grounds interviews in resume and job-description context, streams coding, system-design, and behavioral rounds over WebSockets, and runs structured evaluation after each session.",
-      results: ["49 backend unit tests", "92 frontend unit tests", "9 end-to-end flows"],
+      architecture: [
+        { label: "Context intake", detail: "Resume and job description parsing" },
+        { label: "Interview runtime", detail: "WebSocket session state machine" },
+        { label: "Evaluation plane", detail: "Structured multi-dimension scoring" },
+        { label: "Learning loop", detail: "Reports and progress history" },
+      ],
+      decisions: [
+        { choice: "Modular monolith first", why: "Keep feature boundaries explicit without paying the operational cost of early microservices.", tradeoff: "Extraction stays possible, but deployment remains intentionally unified." },
+        { choice: "Replayable session state", why: "Let candidates recover from a dropped socket without losing interview context.", tradeoff: "Adds persistence and transition rules to the real-time path." },
+        { choice: "Sandboxed code execution", why: "Evaluate candidate code without trusting it inside the application runtime.", tradeoff: "Requires strict resource limits and an isolated execution queue." },
+      ],
+      evidence: [
+        { value: "49", label: "Backend unit tests" },
+        { value: "92", label: "Frontend unit tests" },
+        { value: "9", label: "End-to-end flows" },
+      ],
       impact: "Candidates get a repeatable practice loop: realistic conversation, evidence-based scoring, and progress history that turns each interview into context for the next one.",
       tags: ["FastAPI", "Next.js", "RAG", "WebSockets", "PostgreSQL"],
       href: "https://github.com/Mahnoor-Zaffar/Tayari.ai",
@@ -178,9 +207,32 @@ export const projects: { heading: string; description: string; items: CaseStudy[
       name: "CuePilot",
       domain: "Real-time AI infrastructure",
       tagline: "A desktop copilot engineered around the failures that appear between retrieval, transport, and the interface.",
+      role: "Systems architect · AI infrastructure engineer",
+      scope: "Desktop, gateway, retrieval, and observability",
+      status: "Benchmarked reference system",
       problem: "Real-time assistants fail outside the happy path: slow clients lose tokens, sockets die mid-answer, retrieval services degrade, and retries can duplicate text or cost.",
+      constraints: [
+        "A slow client must never corrupt or silently lose answer text.",
+        "Cancellation must stop upstream generation and cost.",
+        "Retrieval and state services must degrade without taking the assistant down.",
+      ],
       solution: "I built an Electron and React client over a FastAPI gateway with ordered WebSocket frames, hybrid BM25 and pgvector retrieval, Redis-backed session state, cancellation, backpressure control, and OpenTelemetry traces.",
-      results: ["~1.1 ms p95 gateway overhead", "88% hybrid recall@5", "49.7% fewer frames, lossless"],
+      architecture: [
+        { label: "Desktop edge", detail: "Electron and React interaction layer" },
+        { label: "Streaming gateway", detail: "Ordered, typed WebSocket protocol" },
+        { label: "Retrieval fabric", detail: "BM25 and pgvector fused with RRF" },
+        { label: "Operations plane", detail: "Redis state and OpenTelemetry traces" },
+      ],
+      decisions: [
+        { choice: "One ordered socket", why: "Keep text, tool calls, cancellation, and terminal states in one observable protocol.", tradeoff: "The gateway owns strict frame ordering and backpressure." },
+        { choice: "Hybrid retrieval", why: "Recover semantic matches without giving up exact identifier search.", tradeoff: "Fusion quality must be measured instead of assumed." },
+        { choice: "Graceful degradation", why: "Keep the core assistant usable when Redis, Postgres, or a hosted model is unavailable.", tradeoff: "Fallback stores need the same interfaces and clear degraded-state reporting." },
+      ],
+      evidence: [
+        { value: "~1.1ms", label: "P95 gateway overhead" },
+        { value: "88%", label: "Hybrid recall at five" },
+        { value: "−49.7%", label: "Frames, with no text loss" },
+      ],
       impact: "The assistant remains inspectable and useful through infrastructure loss, can run without an API key, and makes latency, sources, and degraded states visible instead of hiding them.",
       tags: ["Electron", "FastAPI", "pgvector", "Redis", "OpenTelemetry"],
       href: "https://github.com/Mahnoor-Zaffar/CuePilot-Real-Time-Hybrid-Autonomous-Assistant",
@@ -190,9 +242,32 @@ export const projects: { heading: string; description: string; items: CaseStudy[
       name: "ContainerOps AI",
       domain: "Agentic infrastructure",
       tagline: "AI-assisted container operations with explicit authority boundaries and a verifiable recovery loop.",
+      role: "AI infrastructure architect",
+      scope: "Agent governance, containers, and recovery",
+      status: "Operational reference stack",
       problem: "Container demos often stop at deployment, while infrastructure agents are given tools without enough distinction between observation, recovery, and destructive change.",
+      constraints: [
+        "Diagnosis must not imply permission to change infrastructure.",
+        "Persistent data must survive container replacement and failure.",
+        "Every automated action needs an audit trail and a verification step.",
+      ],
       solution: "I created a hardened FastAPI and PostgreSQL stack operated through Docker MCP. Permission tiers and an observe → reason → propose → approve → act → verify protocol govern diagnosis, restart, backup, restore, and recovery workflows.",
-      results: ["Health-aware orchestration", "Verified backup and restore", "Security-gated CI pipeline"],
+      architecture: [
+        { label: "Observe", detail: "Health, state, and log inspection" },
+        { label: "Reason + propose", detail: "Bounded diagnosis and remediation plan" },
+        { label: "Approve + act", detail: "Permission-tiered Docker MCP tools" },
+        { label: "Verify", detail: "Recovery checks and structured action logs" },
+      ],
+      decisions: [
+        { choice: "Three permission tiers", why: "Separate read, write, and destructive authority before a tool reaches Docker.", tradeoff: "More explicit approvals in exchange for safer automation." },
+        { choice: "Health-aware orchestration", why: "A running process is not the same as a healthy service.", tradeoff: "Startup and recovery depend on meaningful health contracts." },
+        { choice: "Compose over Kubernetes", why: "Demonstrate production concerns without adding orchestration the workload does not need.", tradeoff: "Designed for a focused stack, not multi-cluster scheduling." },
+      ],
+      evidence: [
+        { value: "8", label: "Operational workflows" },
+        { value: "3", label: "Tool permission tiers" },
+        { value: "5", label: "CI quality gates" },
+      ],
       impact: "It turns AI operations into an auditable control system: useful for incident response, constrained by least privilege, and backed by recovery procedures when automation is wrong.",
       tags: ["Docker MCP", "FastAPI", "PostgreSQL", "Trivy", "GitHub Actions"],
       href: "https://github.com/Mahnoor-Zaffar/ContainerOps-AI",
@@ -202,9 +277,32 @@ export const projects: { heading: string; description: string; items: CaseStudy[
       name: "LinkedKraft",
       domain: "Multilingual AI product",
       tagline: "A LinkedIn writing system designed around native voice, language-specific conventions, and account-safe publishing.",
+      role: "AI product architect · engineer",
+      scope: "Voice modelling, safety, and publishing",
+      status: "Live product · first 100 accounts",
       problem: "English-first writing tools translate into other languages but rarely sound native. One-time voice cloning also drifts because it never learns from the posts that actually perform.",
+      constraints: [
+        "Every language needs native hooks, rhythm, and formatting conventions.",
+        "A voice model must improve from real performance without becoming generic.",
+        "Publishing must avoid scraping, credential sharing, and engagement bots.",
+      ],
       solution: "I helped shape a product with a separate voice model per language, RTL-native Arabic, performance-informed retraining, on-device reach checks, scheduling, and publishing through LinkedIn's official API.",
-      results: ["30+ supported languages", "First 100 accounts in 2026", "Official API publishing"],
+      architecture: [
+        { label: "Voice intake", detail: "Private writing samples and language context" },
+        { label: "Voice DNA", detail: "Language-specific style model" },
+        { label: "Draft + risk", detail: "Generation and on-device reach checks" },
+        { label: "Publish + learn", detail: "Official API and performance signals" },
+      ],
+      decisions: [
+        { choice: "One voice model per language", why: "Treat multilingual writing as native composition rather than translation.", tradeoff: "More model and evaluation paths to maintain." },
+        { choice: "Performance-informed retraining", why: "Learn from posts that resonate instead of freezing a voice from three samples.", tradeoff: "Improvement is slower, but drift becomes measurable." },
+        { choice: "Official API only", why: "Protect accounts from scraping and unofficial engagement automation.", tradeoff: "Product behavior stays inside LinkedIn's supported publishing surface." },
+      ],
+      evidence: [
+        { value: "30+", label: "Supported languages" },
+        { value: "100", label: "Initial accounts" },
+        { value: "API", label: "Official publishing path" },
+      ],
       impact: "Multilingual professionals can publish in a voice that fits their language and audience without scraping, engagement bots, or handing an automation tool their LinkedIn password.",
       tags: ["Voice models", "Multilingual AI", "RTL", "OAuth", "Product architecture"],
       href: "https://www.linkedkraft.com/",

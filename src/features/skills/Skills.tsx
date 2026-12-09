@@ -31,7 +31,7 @@ export function Skills() {
           <ul ref={listRef} className="mt-7 grid gap-3 sm:grid-cols-2">
             {active.items.map((item, index) => <li key={`${active.id}-${item}`} className="group flex items-center gap-3 border border-hairline bg-surface-card px-4 py-3 text-fluid-sm font-medium text-ink transition-colors hover:border-signal/50"><span className="font-mono text-fluid-caption text-accent/60">{String(index + 1).padStart(2, "0")}</span>{item}</li>)}
           </ul>
-          <p className="mt-6 font-mono text-fluid-caption uppercase tracking-widest text-mute">{active.items.length} verified capabilities // layer active</p>
+          <p className="mt-6 font-mono text-fluid-caption uppercase tracking-widest text-mute">{active.items.length} capabilities loaded // layer active</p>
         </div>
       </div>
     </Section>

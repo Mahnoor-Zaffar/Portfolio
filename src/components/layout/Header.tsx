@@ -45,7 +45,7 @@ export function Header() {
             onClick={() => trackEvent("contact_click", { source: "header" })}
             className="pill-primary hidden sm:inline-flex"
           >
-            Start a transmission
+            Discuss a project
           </a>
           <button
             type="button"
@@ -92,7 +92,7 @@ export function Header() {
                 }}
                 className="pill-primary mt-2 w-full"
               >
-                Start a transmission
+                Discuss a project
               </a>
             </li>
           </ul>

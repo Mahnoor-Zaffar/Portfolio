@@ -3,10 +3,10 @@
  * Re-exports the pieces we use plus a reduced-motion guard so individual
  * components don't each re-implement the check.
  */
-import { animate, stagger, createTimeline, utils, splitText, eases } from "animejs";
+import { animate, stagger, createTimeline, utils } from "animejs";
 
 export const prefersReducedMotion = (): boolean =>
   typeof window !== "undefined" &&
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-export { animate, stagger, createTimeline, utils, splitText, eases };
+export { animate, stagger, createTimeline, utils };

@@ -27,7 +27,7 @@ export function Hero() {
         <div ref={contentRef} className="min-w-0">
           <div className="flex flex-wrap items-center gap-4">
             <span className="signal-label"><span className="status-dot" /> {profile.status}</span>
-            <span className="font-mono text-fluid-caption uppercase tracking-widest text-mute">EXP // {profile.experience}</span>
+            <span className="font-mono text-fluid-caption uppercase tracking-widest text-mute">FOCUS // PRODUCTION AI SYSTEMS</span>
           </div>
           <p className="eyebrow mt-8 max-w-full break-words leading-relaxed text-signal">{hero.eyebrow}</p>
           <h1 className="mt-4 max-w-5xl font-display text-fluid-hero font-bold uppercase leading-[0.86] tracking-[-0.055em]">
