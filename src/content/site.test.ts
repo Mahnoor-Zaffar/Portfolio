@@ -6,7 +6,7 @@ describe("site content", () => {
     expect(profile.fullName).toBeTruthy();
     expect(profile.role).toBeTruthy();
     expect(profile.email).toMatch(/@/);
-    expect(profile.role).toBe("Senior AI Engineer & AI Solutions Architect");
+    expect(profile.role).toBe("Backend & AI Engineer");
     expect(profile.experience).toBe("3+ years");
   });
 
@@ -29,14 +29,14 @@ describe("site content", () => {
     expect(hero.headline).toBe("I build real-time AI systems that recover from failures and can be measured.");
     expect(hero.primaryAction).toBe("View case studies");
     expect(featuredWork.items.map((project) => project.name)).toEqual(["CuePilot", "Tayari.ai"]);
-    expect(featuredWork.items[0].evidenceHref).toContain("docs/METRICS.md");
+    expect(featuredWork.items[0].evidenceHref).toContain("docs/METRICS.semantic.md");
     expect(featuredWork.items[1].evidenceLabel).toBe("View source");
   });
 
   it("links the verified upstream contribution record", () => {
-    expect(upstreamWork.description).toContain("18 external merges across 10 upstream repositories");
+    expect(upstreamWork.description).toContain("35 merged pull requests across 13 public repositories");
     expect(upstreamWork.items).toHaveLength(3);
-    expect(upstreamWork.items[2].contribution).toContain("105 tests");
+    expect(upstreamWork.items[2].href).toBe("https://github.com/OWASP/legacy2mcp/pull/488");
     expect(upstreamWork.record.href).toBe("https://github.com/Mahnoor-Zaffar/oss-contributions");
   });
 

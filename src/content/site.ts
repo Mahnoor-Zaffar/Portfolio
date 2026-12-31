@@ -56,8 +56,8 @@ export const profile = {
   firstName: "Mahnoor",
   lastName: "Zaffar",
   fullName: "Mahnoor Zaffar",
-  role: "Senior AI Engineer & AI Solutions Architect",
-  shortRole: "Senior AI Engineer",
+  role: "Backend & AI Engineer",
+  shortRole: "Backend & AI Engineer",
   handle: "mz://ai-architect",
   email: "1999mahnoor@gmail.com",
   location: "Remote · Working worldwide",
@@ -77,7 +77,7 @@ export const nav: NavLink[] = [
 ];
 
 export const hero = {
-  eyebrow: "Senior AI Engineer // AI Solutions Architect",
+  eyebrow: "Backend & AI Engineer // Production AI Systems",
   headline: "I build real-time AI systems that recover from failures and can be measured.",
   tagline:
     "From secure Python foundations to agentic workflows and RAG platforms, I turn ambitious AI ideas into reliable systems that teams can operate, trust, and scale.",
@@ -102,14 +102,14 @@ export const featuredWork = {
   items: [
     {
       name: "CuePilot",
-      description: "A real-time desktop copilot built around transport failure, retrieval quality, degraded infrastructure, and observable recovery.",
+      description: "A real-time desktop copilot that streams grounded answers over a single WebSocket, with hybrid BM25 and pgvector retrieval.",
       engineeringDetail: "A typed, ordered WebSocket protocol preserves text through backpressure, cancellation, reconnects, and partial provider failure.",
       evidenceLabel: "View benchmark results",
-      evidenceHref: "https://github.com/Mahnoor-Zaffar/CuePilot-Real-Time-Hybrid-Autonomous-Assistant/blob/main/docs/METRICS.md",
+      evidenceHref: "https://github.com/Mahnoor-Zaffar/CuePilot-Real-Time-Hybrid-Autonomous-Assistant/blob/main/docs/METRICS.semantic.md",
     },
     {
       name: "Tayari.ai",
-      description: "A context-aware interview platform that connects session setup, live practice, code execution, and structured evaluation.",
+      description: "An AI mock interview platform for software engineers, with live voice sessions, coding, system design and behavioral rounds, and structured feedback.",
       engineeringDetail: "A replayable WebSocket state machine restores interview context after reconnects and persists sessions across service restarts.",
       evidenceLabel: "View source",
       evidenceHref: "https://github.com/Mahnoor-Zaffar/Tayari.ai",
@@ -120,7 +120,7 @@ export const featuredWork = {
 export const upstreamWork = {
   heading: "Merged upstream work",
   description:
-    "18 external merges across 10 upstream repositories, verified against the public contribution record on 3 December 2026. These three contributions show the strongest systems, performance, and backend work.",
+    "35 merged pull requests across 13 public repositories I don't own, counted from GitHub search on 31 December 2026. These three show the strongest systems, integration, and performance work.",
   items: [
     {
       project: "Temporal Rust SDK",
@@ -135,10 +135,10 @@ export const upstreamWork = {
       href: "https://github.com/grayhatdevelopers/vidxp/pull/128",
     },
     {
-      project: "CodeBloom",
-      area: "Backend engineering · security · testing",
-      contribution: "Hardened the backend API and added its first automated test suite, covering 105 tests.",
-      href: "https://github.com/Eraj67/CodeBloom/pull/4",
+      project: "OWASP legacy2mcp",
+      area: "Enterprise integration · Java RMI · MCP security",
+      contribution: "Exposed allowlisted Java RMI methods as typed MCP tools with write gating, deserialization filtering, and host and port restrictions.",
+      href: "https://github.com/OWASP/legacy2mcp/pull/488",
     },
   ] satisfies UpstreamContribution[],
   record: {
@@ -281,14 +281,14 @@ export const projects: { heading: string; description: string; items: CaseStudy[
         { choice: "Sandboxed code execution", why: "Evaluate candidate code without trusting it inside the application runtime.", tradeoff: "Requires strict resource limits and an isolated execution queue." },
       ],
       evidence: [
-        { value: "49", label: "Backend unit tests" },
-        { value: "92", label: "Frontend unit tests" },
-        { value: "9", label: "End-to-end flows" },
+        { value: "610", label: "Backend test functions in CI scope" },
+        { value: "99", label: "Frontend test cases" },
+        { value: "8", label: "Playwright auth tests" },
       ],
       impact: "Candidates get a repeatable practice loop: realistic conversation, evidence-based scoring, and progress history that turns each interview into context for the next one.",
-      tags: ["FastAPI", "Next.js", "RAG", "WebSockets", "PostgreSQL"],
-      href: "https://github.com/Mahnoor-Zaffar/Tayari.ai",
-      linkLabel: "Inspect the system",
+      tags: ["FastAPI", "Next.js", "WebSockets", "PostgreSQL", "Redis"],
+      href: "https://github.com/Mahnoor-Zaffar/Tayari.ai#screenshots",
+      linkLabel: "See screenshots",
     },
     {
       name: "CuePilot",
@@ -316,19 +316,19 @@ export const projects: { heading: string; description: string; items: CaseStudy[
         { choice: "Graceful degradation", why: "Keep the core assistant usable when Redis, Postgres, or a hosted model is unavailable.", tradeoff: "Fallback stores need the same interfaces and clear degraded-state reporting." },
       ],
       evidence: [
-        { value: "~1.1ms", label: "Benchmark: p95 gateway overhead" },
-        { value: "88%", label: "Benchmark: hybrid recall@5" },
+        { value: "~1.1ms", label: "p95 gateway overhead, mock provider" },
+        { value: "88%", label: "Hybrid recall@5, 100 queries (BM25 alone: 87%)" },
         { value: "−49.7%", label: "Benchmark: frames, no text loss" },
       ],
       impact: "The assistant remains inspectable and useful through infrastructure loss, can run without an API key, and makes latency, sources, and degraded states visible instead of hiding them.",
       tags: ["Electron", "FastAPI", "pgvector", "Redis", "OpenTelemetry"],
-      href: "https://github.com/Mahnoor-Zaffar/CuePilot-Real-Time-Hybrid-Autonomous-Assistant/blob/main/docs/METRICS.md",
-      linkLabel: "View benchmark results",
+      href: "https://github.com/Mahnoor-Zaffar/CuePilot-Real-Time-Hybrid-Autonomous-Assistant#try-it-without-cloning",
+      linkLabel: "Try it",
     },
     {
       name: "ContainerOps AI",
       domain: "Agentic infrastructure",
-      tagline: "AI-assisted container operations with explicit authority boundaries and a verifiable recovery loop.",
+      tagline: "A production-minded container stack operated by an AI agent through Docker MCP, with permission tiers and a propose, approve, act and verify workflow.",
       role: "AI infrastructure architect",
       scope: "Agent governance, containers, and recovery",
       status: "Operational reference stack",
@@ -357,8 +357,8 @@ export const projects: { heading: string; description: string; items: CaseStudy[
       ],
       impact: "It turns AI operations into an auditable control system: useful for incident response, constrained by least privilege, and backed by recovery procedures when automation is wrong.",
       tags: ["Docker MCP", "FastAPI", "PostgreSQL", "Trivy", "GitHub Actions"],
-      href: "https://github.com/Mahnoor-Zaffar/ContainerOps-AI",
-      linkLabel: "Trace the controls",
+      href: "https://github.com/Mahnoor-Zaffar/ContainerOps-AI/blob/main/DEMO.md",
+      linkLabel: "Read the demo script",
     },
     {
       name: "LinkedKraft",
@@ -386,7 +386,7 @@ export const projects: { heading: string; description: string; items: CaseStudy[
         { choice: "Official API only", why: "Protect accounts from scraping and unofficial engagement automation.", tradeoff: "Product behavior stays inside LinkedIn's supported publishing surface." },
       ],
       evidence: [
-        { value: "30+", label: "Supported languages" },
+        { value: "30", label: "Supported languages" },
         { value: "RTL", label: "Native Arabic path" },
         { value: "API", label: "Official publishing path" },
       ],

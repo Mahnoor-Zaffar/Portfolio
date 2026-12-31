@@ -1,6 +1,6 @@
 # Mahnoor Zaffar — Portfolio
 
-Production portfolio for **Mahnoor Zaffar**, Senior AI Engineer and AI Solutions Architect.
+Production portfolio for **Mahnoor Zaffar**, Backend & AI Engineer.
 
 **Live:** [www.mahnoorzaffar.dev](https://www.mahnoorzaffar.dev)
 
@@ -89,7 +89,7 @@ Profile copy, career chapters, capabilities, case studies, articles, skills, and
 export const profile = {
   firstName: "Mahnoor",
   lastName: "Zaffar",
-  role: "Senior AI Engineer & AI Solutions Architect",
+  role: "Backend & AI Engineer",
   email: "1999mahnoor@gmail.com",
   resumeUrl: "/resume.pdf",
 };
