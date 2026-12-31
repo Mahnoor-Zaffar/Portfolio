@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { BackToTop } from "@/components/BackToTop";
@@ -13,6 +14,12 @@ import { FeaturedWork } from "@/features/featured/FeaturedWork";
 import { UpstreamWork } from "@/features/upstream/UpstreamWork";
 
 export default function App() {
+  // The browser looks for the hash target before React renders, so shared case study links need a second try.
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (id) document.getElementById(id)?.scrollIntoView();
+  }, []);
+
   return (
     <>
       <a

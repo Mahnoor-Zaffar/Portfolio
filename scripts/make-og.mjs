@@ -42,7 +42,7 @@ const svg = `
 
   <!-- Role -->
   <text x="84" y="420" font-family="Arial Narrow, Helvetica, sans-serif" font-size="38" font-weight="600" fill="${INK}">
-    Senior AI Engineer &amp; AI Solutions Architect
+    Backend &amp; AI Engineer
   </text>
 
   <!-- Domain tags -->
