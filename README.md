@@ -90,7 +90,7 @@ export const profile = {
   firstName: "Mahnoor",
   lastName: "Zaffar",
   role: "Backend & AI Engineer",
-  email: "1999mahnoor@gmail.com",
+  email: "mahnoor.zaffar.dev@gmail.com",
   resumeUrl: "/resume.pdf",
 };
 ```
