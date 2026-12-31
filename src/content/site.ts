@@ -59,7 +59,7 @@ export const profile = {
   role: "Backend & AI Engineer",
   shortRole: "Backend & AI Engineer",
   handle: "mz://ai-architect",
-  email: "1999mahnoor@gmail.com",
+  email: "mahnoor.zaffar.dev@gmail.com",
   location: "Remote · Working worldwide",
   status: "Available for select AI initiatives",
   experience: "3+ years",
