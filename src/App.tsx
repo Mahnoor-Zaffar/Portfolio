@@ -17,7 +17,7 @@ export default function App() {
   // The browser looks for the hash target before React renders, so shared case study links need a second try.
   useEffect(() => {
     const id = window.location.hash.slice(1);
-    if (id) document.getElementById(id)?.scrollIntoView();
+    if (id) document.getElementById(id)?.scrollIntoView({ behavior: "instant" });
   }, []);
 
   return (
